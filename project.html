@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS STUDIO SALIHA SHAFII DESIGNS | Architectural Innovation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Cormorant+Garamond:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #D4A95F;
+            --bg: #F7F6F3;
+            --ink: #0F1724;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .architectural-grid {
+            background-image: 
+                linear-gradient(rgba(15, 23, 36, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15, 23, 36, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .signature-spine {
+            stroke: var(--ink);
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 8px rgba(212, 169, 95, 0.3));
+        }
+        
+        .construct-animation {
+            animation: construct 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            transform-origin: center;
+        }
+        
+        @keyframes construct {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .material-transition {
+            transition: all 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        
+        .parallax-layer {
+            will-change: transform;
+        }
+        
+        .halo-effect {
+            background: radial-gradient(circle at 30% 30%, rgba(212, 169, 95, 0.08), transparent 25%),
+                        radial-gradient(circle at 70% 70%, rgba(15, 23, 36, 0.05), transparent 20%);
+        }
+        
+        .architectural-shadow {
+            box-shadow: 
+                0 10px 40px -10px rgba(15, 23, 36, 0.1),
+                0 1px 3px 0 rgba(15, 23, 36, 0.05),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+        }
+        
+        .micro-interaction:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 36, 0.15);
+        }
+        
+        .textured-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%230f1724' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        /* Three.js Canvas */
+        .canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+        
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(212, 169, 95, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, #E8C78A 100%);
+            z-index: 9998;
+            transition: width 0.2s ease;
+        }
+        
+        /* Project Modal */
+        .project-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .project-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .project-modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        /* Filter and Search */
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="architectural-grid textured-bg antialiased">
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="flex flex-col items-center">
+            <div class="loader-spinner"></div>
+            <p class="mt-4 text-lg text-[#D4A95F]">Building Your Experience</p>
+        </div>
+    </div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Three.js Canvas -->
+    <div class="canvas-container" id="canvasContainer"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 py-5 px-6 lg:px-12 flex justify-between items-center bg-white/80 backdrop-blur-sm border-b border-gray-200">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-white/80 backdrop-blur-sm border border-gray-200 flex items-center justify-center architectural-shadow">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <span class="text-sm font-semibold tracking-wide">SS STUDIO</span>
+        </div>
+        
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#philosophy" class="hover:text-[#D4A95F] transition-colors">Philosophy</a>
+            <a href="#projects" class="hover:text-[#D4A95F] transition-colors">Projects</a>
+            <a href="#process" class="hover:text-[#D4A95F] transition-colors">Process</a>
+            <a href="#contact" class="hover:text-[#D4A95F] transition-colors">Contact</a>
+        </div>
+        
+        <button class="px-4 py-2 rounded-lg bg-[#0F1724] text-white text-sm font-medium hover:bg-[#1a2536] transition-colors">
+            Schedule Consultation
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen relative flex items-center justify-center overflow-hidden pt-16">
+        <div class="halo-effect absolute inset-0 pointer-events-none"></div>
+        
+        <!-- Signature Spine Animation -->
+        <svg class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl opacity-70 pointer-events-none" viewBox="0 0 1200 600" aria-hidden="true">
+            <path class="signature-spine" d="M50 450 C200 200, 400 150, 600 300 C750 450, 900 350, 1150 150" 
+                  stroke-dasharray="2000" stroke-dashoffset="2000">
+                <animate attributeName="stroke-dashoffset" from="2000" to="0" dur="3s" fill="freeze" begin="0.5s" />
+            </path>
+        </svg>
+        
+        <!-- Content -->
+        <div class="relative z-10 max-w-6xl w-full px-6 lg:px-12">
+            <div class="construct-animation opacity-0 bg-white/85 backdrop-blur-md rounded-2xl border border-gray-200 p-10 sm:p-14 lg:p-20 architectural-shadow">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h1 class="text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight" style="font-family: 'Cormorant Garamond', serif;">
+                        SS STUDIO
+                    </h1>
+                    <div class="h-1 w-24 bg-[#D4A95F] mx-auto my-6"></div>
+                    <p class="mt-4 text-xl sm:text-2xl leading-relaxed text-gray-700">
+                        Salihah Shafii Designs — <span class="font-semibold text-[#0F1724]">Architectural Innovation Beyond Time</span>
+                    </p>
+                    <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
+                        Where every line tells a story, every curve embodies strength, and every space transforms human experience.
+                    </p>
+                    
+                    <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#projects" class="micro-interaction inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl shadow border border-gray-200 bg-white/90 font-medium transition-all duration-300">
+                            Explore Signature Projects
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        
+                        <a href="#philosophy" class="micro-interaction inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl border border-transparent bg-gradient-to-r from-[#0F1724] to-[#1a2536] text-white shadow-lg font-medium transition-all duration-300">
+                            The Architectural Manifesto
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 text-sm text-gray-500 flex flex-wrap justify-center gap-6">
+                        <span>World Architecture Day 2025</span>
+                        <span>•</span>
+                        <span>Design for Strength</span>
+                        <span>•</span>
+                        <span>Beyond Eternity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center">
+            <span class="text-xs text-gray-500 mb-2">SCROLL TO DISCOVER</span>
+            <div class="w-px h-12 bg-gray-300"></div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="py-24 px-6 lg:px-12 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="construct-animation opacity-0">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-6" style="font-family: 'Cormorant Garamond', serif;">
+                        The Architectural Manifesto
+                    </h2>
+                    <div class="h-1 w-20 bg-[#D4A95F] mb-8"></div>
+                    
+                    <p class="text-lg text-gray-700 mb-6">
+                        Architecture is not merely about buildings; it's about crafting experiences that resonate with the human spirit. Our philosophy centers on creating spaces that tell stories, evoke emotions, and stand as testaments to innovation.
+                    </p>
+                    
+                    <p class="text-lg text-gray-700 mb-8">
+                        Each project begins as a dialogue between form and function, material and light, tradition and innovation. The result is architecture that doesn't just exist in space but transforms it.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-full bg-[#F7F6F3] text-sm font-medium border border-gray-200">Strength in Design</span>
+                        <span class="px-4 py-2 rounded-full bg-[#F7F6F3] text-sm font-medium border border-gray-200">Timeless Innovation</span>
+                        <span class="px-4 py-2 rounded-full bg-[#F7F6F3] text-sm font-medium border border-gray-200">Human-Centered Spaces</span>
+                    </div>
+                </div>
+                
+                <div class="construct-animation opacity-0 relative">
+                    <div class="rounded-2xl overflow-hidden architectural-shadow">
+                        <div class="aspect-[4/3] bg-gradient-to-br from-[#0F1724] to-[#1a2536] flex items-center justify-center">
+                            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" class="text-white/20">
+                                <path d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating elements -->
+                    <div class="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-[#D4A95F]/10"></div>
+                    <div class="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-[#0F1724]/5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 lg:px-12 bg-[#F7F6F3] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4" style="font-family: 'Cormorant Garamond', serif;">
+                    Signature Projects
+                </h2>
+                <div class="h-1 w-20 bg-[#D4A95F] mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    A curated selection of architectural masterpieces that redefine spaces and challenge conventions.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="construct-animation opacity-0 group relative rounded-2xl overflow-hidden bg-white architectural-shadow micro-interaction transition-all duration-500">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#0F1724] to-[#2d3748] relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" class="text-white/20">
+                                <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 9h6M9 15h6M9 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent text-white">
+                            <h3 class="text-xl font-bold">Zayed National Museum</h3>
+                            <p class="text-white/80 text-sm mt-1">Abu Dhabi</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">A monumental study of curves, light wells, and cultural narrative in architectural form.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>Foster + Partners</span>
+                            <span>2025</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="construct-animation opacity-0 group relative rounded-2xl overflow-hidden bg-white architectural-shadow micro-interaction transition-all duration-500">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#0F1724] to-[#2d3748] relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" class="text-white/20">
+                                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent text-white">
+                            <h3 class="text-xl font-bold">Uzbekistan Pavilion</h3>
+                            <p class="text-white/80 text-sm mt-1">Expo 2025 Osaka</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Material experiments and modular geometry celebrating cultural heritage through contemporary design.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>Atelier Brückner</span>
+                            <span>2025</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="construct-animation opacity-0 group relative rounded-2xl overflow-hidden bg-white architectural-shadow micro-interaction transition-all duration-500">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#0F1724] to-[#2d3748] relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" class="text-white/20">
+                                <path d="M8 7V3m8 4V3M6 21h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 3.4V7M8 3.4V7M3 11h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent text-white">
+                            <h3 class="text-xl font-bold">Stuttgart Station</h3>
+                            <p class="text-white/80 text-sm mt-1">Germany</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Revolutionizing connectivity with daylight optimization and sustainable green concourses.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>Ingenhoven Associates</span>
+                            <span>2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="viewAllProjects" class="inline-flex items-center gap-3 px-6 py-3 rounded-xl border border-gray-300 bg-white/80 hover:bg-white font-medium transition-colors micro-interaction">
+                    View All Projects
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Projects Section (Hidden by default) -->
+    <section id="allProjects" class="py-24 px-6 lg:px-12 bg-white hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+                <div>
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4" style="font-family: 'Cormorant Garamond', serif;">
+                        All Projects
+                    </h2>
+                    <div class="h-1 w-20 bg-[#D4A95F] mb-6"></div>
+                    <p class="text-lg text-gray-600 max-w-2xl">
+                        Explore our complete portfolio of architectural innovations spanning residential, commercial, cultural, and hospitality projects.
+                    </p>
+                </div>
+                
+                <div class="flex flex-wrap gap-4">
+                    <div class="relative">
+                        <input type="text" id="projectSearch" placeholder="Search projects..." class="px-4 py-2 rounded-lg border border-gray-300 focus:border-[#D4A95F] focus:ring-1 focus:ring-[#D4A95F] outline-none transition-colors">
+                        <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+                    </div>
+                    
+                    <select id="projectSort" class="px-4 py-2 rounded-lg border border-gray-300 focus:border-[#D4A95F] focus:ring-1 focus:ring-[#D4A95F] outline-none transition-colors">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="name">Project Name</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 mb-8">
+                <button class="filter-btn px-4 py-2 rounded-full bg-[#F7F6F3] text-sm font-medium border border-gray-200 hover:bg-[#D4A95F] hover:text-white transition-colors active" data-filter="all">
+                    All Projects
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-[#F7F6F3] text-sm font-medium border border-gray-200 hover:bg-[#D4A95F] hover:text-white transition-colors" data-filter="residential">
+                    Residential
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-[#F7F6F3] text-sm font-medium border border-gray-200 hover:bg-[#D4A95F] hover:text-white transition-colors" data-filter="commercial">
+                    Commercial
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-[#F7F6F3] text-sm font-medium border border-gray-200 hover:bg-[#D4A95F] hover:text-white transition-colors" data-filter="cultural">
+                    Cultural
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-[#F7F6F3] text-sm font-medium border border-gray-200 hover:bg-[#D4A95F] hover:text-white transition-colors" data-filter="hospitality">
+                    Hospitality
+                </button>
+            </div>
+            
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Projects will be dynamically loaded here -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="backToProjects" class="inline-flex items-center gap-3 px-6 py-3 rounded-xl border border-gray-300 bg-white/80 hover:bg-white font-medium transition-colors">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Back to Featured Projects
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 px-6 lg:px-12 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4" style="font-family: 'Cormorant Garamond', serif;">
+                    The Design Process
+                </h2>
+                <div class="h-1 w-20 bg-[#D4A95F] mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Our methodology transforms visionary concepts into architectural reality through a rigorous, iterative process.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl bg-[#F7F6F3] border border-gray-200">
+                    <div class="w-16 h-16 rounded-full bg-[#D4A95F]/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-[#D4A95F]">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Concept</h3>
+                    <p class="text-gray-600">Visionary ideation and contextual analysis to establish the foundational narrative.</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl bg-[#F7F6F3] border border-gray-200">
+                    <div class="w-16 h-16 rounded-full bg-[#D4A95F]/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-[#D4A95F]">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Development</h3>
+                    <p class="text-gray-600">Material exploration, structural innovation, and iterative design refinement.</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl bg-[#F7F6F3] border border-gray-200">
+                    <div class="w-16 h-16 rounded-full bg-[#D4A95F]/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-[#D4A95F]">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Execution</h3>
+                    <p class="text-gray-600">Precision implementation with attention to craft, detail, and material integrity.</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl bg-[#F7F6F3] border border-gray-200">
+                    <div class="w-16 h-16 rounded-full bg-[#D4A95F]/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-[#D4A95F]">4</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Legacy</h3>
+                    <p class="text-gray-600">Creating timeless spaces that endure and inspire for generations to come.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 lg:px-12 bg-[#0F1724] text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="construct-animation opacity-0">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-6" style="font-family: 'Cormorant Garamond', serif;">
+                        Begin the Dialogue
+                    </h2>
+                    <div class="h-1 w-20 bg-[#D4A95F] mb-8"></div>
+                    
+                    <p class="text-lg text-gray-300 mb-8">
+                        Every great architectural journey begins with a conversation. Let's discuss how we can transform your vision into a timeless reality.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12 13a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium">Studio Location</p>
+                                <p class="text-gray-400">Dubai Design District, UAE</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium">Contact</p>
+                                <p class="text-gray-400">+971 4 123 4567</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="construct-animation opacity-0 bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                    <!-- Formspree Form - Replace with your actual Formspree endpoint -->
+                    <form action="https://formspree.io/f/your-form-id" method="POST" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-2">Name</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-[#D4A95F] focus:ring-1 focus:ring-[#D4A95F] outline-none transition-colors" placeholder="Your name" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-[#D4A95F] focus:ring-1 focus:ring-[#D4A95F] outline-none transition-colors" placeholder="Your email" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="project" class="block text-sm font-medium mb-2">Project Type</label>
+                            <select id="project" name="project-type" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-[#D4A95F] focus:ring-1 focus:ring-[#D4A95F] outline-none transition-colors">
+                                <option value="">Select project type</option>
+                                <option value="residential">Residential</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="cultural">Cultural</option>
+                                <option value="hospitality">Hospitality</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-[#D4A95F] focus:ring-1 focus:ring-[#D4A95F] outline-none transition-colors" placeholder="Tell us about your vision..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 rounded-lg bg-[#D4A95F] text-[#0F1724] font-semibold hover:bg-[#c0994f] transition-colors">
+                            Begin Collaboration
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 lg:px-12 bg-[#0A0F1A] text-white/70">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="text-lg font-semibold">SS STUDIO</span>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-sm">© 2025 SS Studio Salihah Shafii Designs. All rights reserved.</p>
+                    <p class="text-xs text-white/50 mt-2">Architectural Innovation Beyond Time</p>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-white/70 hover:text-[#D4A95F] transition-colors">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-[#D4A95F] transition-colors">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-[#D4A95F] transition-colors">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 9h4v12H2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div class="project-modal" id="projectModal">
+        <div class="modal-content w-full max-w-4xl mx-4">
+            <div class="bg-white rounded-2xl overflow-hidden">
+                <div class="relative">
+                    <button id="closeModal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-gray-700 hover:bg-white transition-colors">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div id="modalImage" class="aspect-video bg-gradient-to-br from-[#0F1724] to-[#2d3748] flex items-center justify-center">
+                        <!-- Project image will be loaded here -->
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                        <div>
+                            <h3 id="modalTitle" class="text-3xl font-bold mb-2" style="font-family: 'Cormorant Garamond', serif;"></h3>
+                            <p id="modalLocation" class="text-gray-600"></p>
+                        </div>
+                        <div class="text-right">
+                            <p id="modalFirm" class="font-medium"></p>
+                            <p id="modalYear" class="text-gray-600"></p>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <p id="modalDescription" class="text-gray-700"></p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <!-- Project tags will be loaded here -->
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-bold mb-2">Project Details</h4>
+                            <ul id="modalDetails" class="text-gray-700 space-y-1">
+                                <!-- Project details will be loaded here -->
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-2">Key Features</h4>
+                            <ul id="modalFeatures" class="text-gray-700 space-y-1">
+                                <!-- Project features will be loaded here -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Project Data
+        const projects = [
+            {
+                id: 1,
+                title: "Zayed National Museum",
+                location: "Abu Dhabi",
+                firm: "Foster + Partners",
+                year: "2025",
+                type: "cultural",
+                description: "A monumental study of curves, light wells, and cultural narrative in architectural form. The museum redefines the relationship between architecture and cultural heritage through innovative structural solutions and material experimentation.",
+                tags: ["Cultural", "Museum", "Innovation"],
+                details: [
+                    "Area: 45,000 sqm",
+                    "Status: Under Construction",
+                    "Materials: Reinforced concrete, glass, steel"
+                ],
+                features: [
+                    "Dynamic facade system",
+                    "Natural light optimization",
+                    "Cultural narrative integration"
+                ]
+            },
+            {
+                id: 2,
+                title: "Uzbekistan Pavilion",
+                location: "Expo 2025 Osaka",
+                firm: "Atelier Brückner",
+                year: "2025",
+                type: "cultural",
+                description: "Material experiments and modular geometry celebrating cultural heritage through contemporary design. The pavilion showcases Uzbekistan's rich history while embracing futuristic architectural concepts.",
+                tags: ["Cultural", "Pavilion", "Modular"],
+                details: [
+                    "Area: 2,500 sqm",
+                    "Status: Design Phase",
+                    "Materials: Local stone, glass, sustainable composites"
+                ],
+                features: [
+                    "Modular construction system",
+                    "Cultural pattern integration",
+                    "Sustainable material usage"
+                ]
+            },
+            {
+                id: 3,
+                title: "Stuttgart Station",
+                location: "Germany",
+                firm: "Ingenhoven Associates",
+                year: "2024",
+                type: "commercial",
+                description: "Revolutionizing connectivity with daylight optimization and sustainable green concourses. The station integrates seamlessly with urban fabric while providing exceptional passenger experience.",
+                tags: ["Transport", "Sustainability", "Urban Integration"],
+                details: [
+                    "Area: 85,000 sqm",
+                    "Status: Completed",
+                    "Materials: Glass, steel, photovoltaic panels"
+                ],
+                features: [
+                    "Natural ventilation system",
+                    "Green roof integration",
+                    "Smart mobility solutions"
+                ]
+            },
+            {
+                id: 4,
+                title: "Luminous Residence",
+                location: "California",
+                firm: "SS Studio",
+                year: "2023",
+                type: "residential",
+                description: "A study in light and shadow, creating dynamic living spaces that evolve throughout the day. The residence blurs boundaries between indoor and outdoor environments.",
+                tags: ["Residential", "Light Studies", "Minimalist"],
+                details: [
+                    "Area: 450 sqm",
+                    "Status: Completed",
+                    "Materials: Concrete, glass, local timber"
+                ],
+                features: [
+                    "Passive solar design",
+                    "Indoor-outdoor integration",
+                    "Custom light filtration system"
+                ]
+            },
+            {
+                id: 5,
+                title: "Community Nexus",
+                location: "Singapore",
+                firm: "WOHA Architects",
+                year: "2024",
+                type: "commercial",
+                description: "A social architecture project focused on creating interconnected community spaces that foster social interaction and sustainable living.",
+                tags: ["Community", "Sustainability", "Urban"],
+                details: [
+                    "Area: 12,000 sqm",
+                    "Status: Under Construction",
+                    "Materials: Recycled materials, green walls"
+                ],
+                features: [
+                    "Vertical greenery system",
+                    "Community farming spaces",
+                    "Rainwater harvesting"
+                ]
+            },
+            {
+                id: 6,
+                title: "Urban Library",
+                location: "New York",
+                firm: "Snøhetta",
+                year: "2023",
+                type: "cultural",
+                description: "Reimagining the public library as a dynamic urban hub for knowledge and community interaction in the digital age.",
+                tags: ["Cultural", "Library", "Innovation"],
+                details: [
+                    "Area: 15,000 sqm",
+                    "Status: Completed",
+                    "Materials: Timber, glass, digital interfaces"
+                ],
+                features: [
+                    "Digital archive integration",
+                    "Flexible learning spaces",
+                    "Community event areas"
+                ]
+            },
+            {
+                id: 7,
+                title: "Desert Oasis Resort",
+                location: "Oman",
+                firm: "SS Studio",
+                year: "2025",
+                type: "hospitality",
+                description: "Luxury resort seamlessly integrated into the desert landscape, offering unparalleled views and sustainable luxury experiences.",
+                tags: ["Hospitality", "Luxury", "Sustainability"],
+                details: [
+                    "Area: 25,000 sqm",
+                    "Status: Design Phase",
+                    "Materials: Local stone, rammed earth, canvas"
+                ],
+                features: [
+                    "Natural cooling systems",
+                    "Zero-waste operations",
+                    "Cultural immersion programs"
+                ]
+            },
+            {
+                id: 8,
+                title: "Skyline Tower",
+                location: "Dubai",
+                firm: "SOM",
+                year: "2024",
+                type: "commercial",
+                description: "Iconic skyscraper redefining urban density with innovative structural solutions and mixed-use programming.",
+                tags: ["Commercial", "Skyscraper", "Innovation"],
+                details: [
+                    "Height: 450m",
+                    "Status: Under Construction",
+                    "Materials: High-strength concrete, composite steel"
+                ],
+                features: [
+                    "Wind-responsive design",
+                    "Mixed-use integration",
+                    "Sky gardens at multiple levels"
+                ]
+            },
+            {
+                id: 9,
+                title: "Mountain Retreat",
+                location: "Switzerland",
+                firm: "SS Studio",
+                year: "2023",
+                type: "residential",
+                description: "Minimalist alpine retreat designed for harmony with the mountainous landscape and extreme weather conditions.",
+                tags: ["Residential", "Alpine", "Minimalist"],
+                details: [
+                    "Area: 320 sqm",
+                    "Status: Completed",
+                    "Materials: Local timber, stone, insulated glass"
+                ],
+                features: [
+                    "Earth-sheltered design",
+                    "Passive house standards",
+                    "Panoramic mountain views"
+                ]
+            }
+        ];
+
+        // DOM Elements
+        const viewAllBtn = document.getElementById('viewAllProjects');
+        const backToProjectsBtn = document.getElementById('backToProjects');
+        const projectsSection = document.getElementById('projects');
+        const allProjectsSection = document.getElementById('allProjects');
+        const projectsGrid = document.getElementById('projectsGrid');
+        const projectSearch = document.getElementById('projectSearch');
+        const projectSort = document.getElementById('projectSort');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectModal = document.getElementById('projectModal');
+        const closeModalBtn = document.getElementById('closeModal');
+
+        // Loading Screen
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 1000);
+        });
+
+        // Progress Bar
+        window.addEventListener('scroll', function() {
+            const winHeight = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollPercent = (scrollTop / (docHeight - winHeight)) * 100;
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+        });
+
+        // View All Projects
+        viewAllBtn.addEventListener('click', function() {
+            projectsSection.classList.add('hidden');
+            allProjectsSection.classList.remove('hidden');
+            renderProjects(projects);
+            window.scrollTo({ top: allProjectsSection.offsetTop - 100, behavior: 'smooth' });
+        });
+
+        // Back to Featured Projects
+        backToProjectsBtn.addEventListener('click', function() {
+            allProjectsSection.classList.add('hidden');
+            projectsSection.classList.remove('hidden');
+            window.scrollTo({ top: projectsSection.offsetTop - 100, behavior: 'smooth' });
+        });
+
+        // Render Projects
+        function renderProjects(projectsToRender) {
+            projectsGrid.innerHTML = '';
+            
+            projectsToRender.forEach(project => {
+                const projectCard = document.createElement('div');
+                projectCard.className = 'construct-animation opacity-0 group relative rounded-2xl overflow-hidden bg-white architectural-shadow micro-interaction transition-all duration-500';
+                projectCard.setAttribute('data-type', project.type);
+                
+                projectCard.innerHTML = `
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#0F1724] to-[#2d3748] relative overflow-hidden cursor-pointer project-image">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" class="text-white/20">
+                                <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 9h6M9 15h6M9 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent text-white">
+                            <h3 class="text-xl font-bold">${project.title}</h3>
+                            <p class="text-white/80 text-sm mt-1">${project.location}</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">${project.description.substring(0, 120)}...</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>${project.firm}</span>
+                            <span>${project.year}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            ${project.tags.map(tag => `<span class="px-2 py-1 text-xs rounded-full bg-[#F7F6F3] text-gray-600">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                projectsGrid.appendChild(projectCard);
+                
+                // Add click event to open modal
+                const projectImage = projectCard.querySelector('.project-image');
+                projectImage.addEventListener('click', () => openProjectModal(project));
+            });
+            
+            // Re-initialize intersection observer for animations
+            initIntersectionObserver();
+        }
+
+        // Filter Projects
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                let filteredProjects = projects;
+                
+                if (filter !== 'all') {
+                    filteredProjects = projects.filter(project => project.type === filter);
+                }
+                
+                // Apply search if there's a search term
+                const searchTerm = projectSearch.value.toLowerCase();
+                if (searchTerm) {
+                    filteredProjects = filteredProjects.filter(project => 
+                        project.title.toLowerCase().includes(searchTerm) ||
+                        project.description.toLowerCase().includes(searchTerm) ||
+                        project.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+                    );
+                }
+                
+                // Apply sorting
+                const sortBy = projectSort.value;
+                filteredProjects = sortProjects(filteredProjects, sortBy);
+                
+                renderProjects(filteredProjects);
+            });
+        });
+
+        // Search Projects
+        projectSearch.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+            
+            let filteredProjects = projects;
+            
+            if (activeFilter !== 'all') {
+                filteredProjects = projects.filter(project => project.type === activeFilter);
+            }
+            
+            if (searchTerm) {
+                filteredProjects = filteredProjects.filter(project => 
+                    project.title.toLowerCase().includes(searchTerm) ||
+                    project.description.toLowerCase().includes(searchTerm) ||
+                    project.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            // Apply sorting
+            const sortBy = projectSort.value;
+            filteredProjects = sortProjects(filteredProjects, sortBy);
+            
+            renderProjects(filteredProjects);
+        });
+
+        // Sort Projects
+        projectSort.addEventListener('change', function() {
+            const sortBy = this.value;
+            const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+            const searchTerm = projectSearch.value.toLowerCase();
+            
+            let filteredProjects = projects;
+            
+            if (activeFilter !== 'all') {
+                filteredProjects = projects.filter(project => project.type === activeFilter);
+            }
+            
+            if (searchTerm) {
+                filteredProjects = filteredProjects.filter(project => 
+                    project.title.toLowerCase().includes(searchTerm) ||
+                    project.description.toLowerCase().includes(searchTerm) ||
+                    project.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            filteredProjects = sortProjects(filteredProjects, sortBy);
+            renderProjects(filteredProjects);
+        });
+
+        // Sort Helper Function
+        function sortProjects(projectsToSort, sortBy) {
+            return [...projectsToSort].sort((a, b) => {
+                switch(sortBy) {
+                    case 'newest':
+                        return parseInt(b.year) - parseInt(a.year);
+                    case 'oldest':
+                        return parseInt(a.year) - parseInt(b.year);
+                    case 'name':
+                        return a.title.localeCompare(b.title);
+                    default:
+                        return 0;
+                }
+            });
+        }
+
+        // Open Project Modal
+        function openProjectModal(project) {
+            // Populate modal content
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalLocation').textContent = project.location;
+            document.getElementById('modalFirm').textContent = project.firm;
+            document.getElementById('modalYear').textContent = project.year;
+            document.getElementById('modalDescription').textContent = project.description;
+            
+            // Populate tags
+            const tagsContainer = document.querySelector('#projectModal .modal-content .flex-wrap');
+            tagsContainer.innerHTML = '';
+            project.tags.forEach(tag => {
+                const tagElement = document.createElement('span');
+                tagElement.className = 'px-3 py-1 text-sm rounded-full bg-[#F7F6F3] text-gray-600';
+                tagElement.textContent = tag;
+                tagsContainer.appendChild(tagElement);
+            });
+            
+            // Populate details
+            const detailsContainer = document.getElementById('modalDetails');
+            detailsContainer.innerHTML = '';
+            project.details.forEach(detail => {
+                const detailElement = document.createElement('li');
+                detailElement.textContent = detail;
+                detailsContainer.appendChild(detailElement);
+            });
+            
+            // Populate features
+            const featuresContainer = document.getElementById('modalFeatures');
+            featuresContainer.innerHTML = '';
+            project.features.forEach(feature => {
+                const featureElement = document.createElement('li');
+                featureElement.textContent = feature;
+                featuresContainer.appendChild(featureElement);
+            });
+            
+            // Show modal
+            projectModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Project Modal
+        closeModalBtn.addEventListener('click', function() {
+            projectModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        projectModal.addEventListener('click', function(e) {
+            if (e.target === projectModal) {
+                projectModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Intersection Observer for animations
+        function initIntersectionObserver() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationDelay = entry.target.dataset.delay || '0s';
+                        entry.target.classList.add('construct-animation');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all elements with the construct-animation class
+            document.querySelectorAll('.construct-animation').forEach((el, index) => {
+                el.dataset.delay = `${index * 0.1}s`;
+                observer.observe(el);
+            });
+        }
+
+        // Parallax effect for signature spine
+        window.addEventListener('mousemove', function(e) {
+            const signature = document.querySelector('.signature-spine');
+            const x = (e.clientX / window.innerWidth) * 20 - 10;
+            const y = (e.clientY / window.innerHeight) * 20 - 10;
+            
+            if (signature) {
+                signature.style.transform = `translate(${x}px, ${y}px)`;
+            }
+        });
+
+        // Initialize intersection observer on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initIntersectionObserver();
+        });
+
+        // Three.js Background
+        function initThreeJS() {
+            const container = document.getElementById('canvasContainer');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+            
+            // Create architectural wireframe geometry
+            const geometry = new THREE.BoxGeometry(1, 1, 1);
+            const material = new THREE.MeshBasicMaterial({ 
+                color: 0x0F1724, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.1
+            });
+            
+            const cubes = [];
+            for (let i = 0; i < 50; i++) {
+                const cube = new THREE.Mesh(geometry, material);
+                cube.position.x = Math.random() * 100 - 50;
+                cube.position.y = Math.random() * 100 - 50;
+                cube.position.z = Math.random() * 100 - 50;
+                cube.rotation.x = Math.random() * Math.PI;
+                cube.rotation.y = Math.random() * Math.PI;
+                cube.scale.setScalar(Math.random() * 3 + 1);
+                scene.add(cube);
+                cubes.push(cube);
+            }
+            
+            camera.position.z = 30;
+            
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                cubes.forEach(cube => {
+                    cube.rotation.x += 0.001;
+                    cube.rotation.y += 0.002;
+                });
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            window.addEventListener('resize', function() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // Initialize Three.js when page loads
+        window.addEventListener('load', initThreeJS);
+        
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate elements on scroll
+        gsap.utils.toArray('.construct-animation').forEach(el => {
+            gsap.fromTo(el, {
+                opacity: 0,
+                y: 50
+            }, {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 80%',
+                    end: 'bottom 20%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // Form submission
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Here you would typically send the form data to Formspree
+                // For demonstration, we'll just show an alert
+                alert('Thank you for your message! We will get back to you soon.');
+                form.reset();
+            });
+        }
+    </script>
+</body>
+</html>

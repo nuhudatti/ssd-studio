@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS STUDIO | Architectural Innovation Beyond Eternity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        :root {
+            --accent: #FFD700;
+            --accent-dark: #B8860B;
+            --accent-light: #FFEC8B;
+            --accent-glow: rgba(255, 215, 0, 0.7);
+            --bg: #0A0F1A;
+            --bg-light: #1A1F2A;
+            --ink: #FFFFFF;
+            --ink-light: #E2E8F0;
+            --glass: rgba(255, 255, 255, 0.1);
+            --transition-slow: 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+            --transition-medium: 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+            --transition-fast: 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        .canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.8;
+        }
+        
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .gradient-bg {
+            background: radial-gradient(ellipse at center, rgba(10, 15, 26, 0.9) 0%, rgba(10, 15, 26, 1) 70%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-effect-dark {
+            background: rgba(15, 23, 36, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .floating-animation {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, -15px); }
+            100% { transform: translate(0, 0px); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+        
+        .text-glow-strong {
+            text-shadow: 0 0 20px var(--accent-glow), 0 0 30px var(--accent-glow);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-border {
+            position: relative;
+            background: var(--bg);
+            border-radius: 1rem;
+        }
+        
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--accent), var(--accent-light), var(--accent));
+            border-radius: 1rem;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+        
+        .magnetic-element {
+            transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        
+        .cursor-follower {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s;
+        }
+        
+        .cursor-follower::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: var(--bg);
+            border-radius: 50%;
+        }
+        
+        .nav-scrolled {
+            background: rgba(10, 15, 26, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+            z-index: 9998;
+            transition: width 0.2s ease;
+        }
+        
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .architectural-grid {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+        
+        .halo-effect {
+            background: radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.08), transparent 25%),
+                        radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.05), transparent 20%);
+        }
+        
+        .construct-animation {
+            animation: construct 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            transform-origin: center;
+            opacity: 0;
+        }
+        
+        @keyframes construct {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .micro-interaction:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .parallax-layer {
+            will-change: transform;
+        }
+        
+        .text-stroke {
+            -webkit-text-stroke: 1px var(--accent);
+            color: transparent;
+        }
+        
+        .clip-path-polygon {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        
+        .transform-3d {
+            transform-style: preserve-3d;
+        }
+        
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
+        }
+        
+        .scroll-snap-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+        
+        .scroll-snap-child {
+            scroll-snap-align: start;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+        
+        .architectural-shadow {
+            box-shadow: 
+                0 10px 40px -10px rgba(0, 0, 0, 0.3),
+                0 1px 3px 0 rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .signature-spine {
+            stroke: var(--accent);
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.3));
+        }
+        
+        .hologram-effect {
+            background: linear-gradient(125deg, transparent 30%, rgba(255, 215, 0, 0.1) 50%, transparent 70%);
+            background-size: 200% 200%;
+            animation: hologram 3s infinite linear;
+        }
+        
+        @keyframes hologram {
+            0% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent), 0 0 15px var(--accent), 0 0 20px var(--accent);
+        }
+        
+        .matrix-bg {
+            background: linear-gradient(rgba(0, 255, 0, 0.1) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 255, 0, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .cyber-grid {
+            background: 
+                linear-gradient(90deg, rgba(255, 215, 0, 0.1) 1px, transparent 1px),
+                linear-gradient(rgba(255, 215, 0, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid var(--accent);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent); }
+        }
+        
+        .glitch-text {
+            position: relative;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff00ff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 #00ffff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(42px, 9999px, 44px, 0); }
+            5% { clip: rect(12px, 9999px, 59px, 0); }
+            10% { clip: rect(48px, 9999px, 29px, 0); }
+            15% { clip: rect(42px, 9999px, 73px, 0); }
+            20% { clip: rect(63px, 9999px, 27px, 0); }
+            25% { clip: rect(34px, 9999px, 55px, 0); }
+            30% { clip: rect(86px, 9999px, 73px, 0); }
+            35% { clip: rect(20px, 9999px, 20px, 0); }
+            40% { clip: rect(26px, 9999px, 60px, 0); }
+            45% { clip: rect(25px, 9999px, 66px, 0); }
+            50% { clip: rect(57px, 9999px, 98px, 0); }
+            55% { clip: rect(5px, 9999px, 46px, 0); }
+            60% { clip: rect(82px, 9999px, 31px, 0); }
+            65% { clip: rect(54px, 9999px, 27px, 0); }
+            70% { clip: rect(28px, 9999px, 99px, 0); }
+            75% { clip: rect(45px, 9999px, 69px, 0); }
+            80% { clip: rect(23px, 9999px, 85px, 0); }
+            85% { clip: rect(54px, 9999px, 84px, 0); }
+            90% { clip: rect(45px, 9999px, 47px, 0); }
+            95% { clip: rect(37px, 9999px, 20px, 0); }
+            100% { clip: rect(4px, 9999px, 91px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            5% { clip: rect(52px, 9999px, 74px, 0); }
+            10% { clip: rect(79px, 9999px, 85px, 0); }
+            15% { clip: rect(75px, 9999px, 5px, 0); }
+            20% { clip: rect(67px, 9999px, 61px, 0); }
+            25% { clip: rect(14px, 9999px, 79px, 0); }
+            30% { clip: rect(1px, 9999px, 66px, 0); }
+            35% { clip: rect(86px, 9999px, 30px, 0); }
+            40% { clip: rect(23px, 9999px, 98px, 0); }
+            45% { clip: rect(85px, 9999px, 72px, 0); }
+            50% { clip: rect(71px, 9999px, 75px, 0); }
+            55% { clip: rect(2px, 9999px, 48px, 0); }
+            60% { clip: rect(30px, 9999px, 16px, 0); }
+            65% { clip: rect(59px, 9999px, 50px, 0); }
+            70% { clip: rect(41px, 9999px, 62px, 0); }
+            75% { clip: rect(2px, 9999px, 82px, 0); }
+            80% { clip: rect(47px, 9999px, 73px, 0); }
+            85% { clip: rect(3px, 9999px, 27px, 0); }
+            90% { clip: rect(26px, 9999px, 55px, 0); }
+            95% { clip: rect(42px, 9999px, 97px, 0); }
+            100% { clip: rect(38px, 9999px, 49px, 0); }
+        }
+        
+        .cyber-button {
+            background: linear-gradient(45deg, transparent 5%, var(--accent) 5%);
+            border: 0;
+            color: var(--bg);
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            box-shadow: 6px 0px 0px var(--accent-dark);
+            outline: transparent;
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+        
+        .cyber-button:after {
+            --slice-0: inset(50% 50% 50% 50%);
+            --slice-1: inset(80% -6px 0 0);
+            --slice-2: inset(50% -6px 30% 0);
+            --slice-3: inset(10% -6px 85% 0);
+            --slice-4: inset(40% -6px 43% 0);
+            --slice-5: inset(80% -6px 5% 0);
+            
+            content: 'ALTERNATE TEXT';
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 3%, #00FFFF 3%, #00FFFF 5%, var(--accent) 5%);
+            text-shadow: -3px -3px 0px #FF00FF, 3px 3px 0px #00FFFF;
+            clip-path: var(--slice-0);
+        }
+        
+        .cyber-button:hover:after {
+            animation: 1s glitch;
+            animation-timing-function: steps(2, end);
+        }
+        
+        @keyframes glitch {
+            0% { clip-path: var(--slice-1); transform: translate(-20px, -10px); }
+            10% { clip-path: var(--slice-3); transform: translate(10px, 10px); }
+            20% { clip-path: var(--slice-1); transform: translate(-10px, 10px); }
+            30% { clip-path: var(--slice-3); transform: translate(0px, 5px); }
+            40% { clip-path: var(--slice-2); transform: translate(-5px, 0px); }
+            50% { clip-path: var(--slice-3); transform: translate(5px, 0px); }
+            60% { clip-path: var(--slice-4); transform: translate(5px, 10px); }
+            70% { clip-path: var(--slice-2); transform: translate(-10px, 10px); }
+            80% { clip-path: var(--slice-5); transform: translate(20px, -10px); }
+            90% { clip-path: var(--slice-1); transform: translate(-10px, 0px); }
+            100% { clip-path: var(--slice-1); transform: translate(0); }
+        }
+        
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .holographic-card {
+            background: linear-gradient(125deg, 
+                rgba(255, 215, 0, 0.1) 0%, 
+                rgba(255, 255, 255, 0.05) 25%, 
+                rgba(0, 255, 255, 0.1) 50%, 
+                rgba(255, 255, 255, 0.05) 75%, 
+                rgba(255, 215, 0, 0.1) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .holographic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .holographic-card:hover::before {
+            left: 100%;
+        }
+        
+        .quantum-grid {
+            background: 
+                linear-gradient(90deg, rgba(255, 215, 0, 0.1) 1px, transparent 1px),
+                linear-gradient(rgba(255, 215, 0, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-move 20s linear infinite;
+        }
+        
+        @keyframes grid-move {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+        
+        .neon-text {
+            color: #fff;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px #fff,
+                0 0 40px var(--accent),
+                0 0 80px var(--accent),
+                0 0 90px var(--accent),
+                0 0 100px var(--accent),
+                0 0 150px var(--accent);
+        }
+        
+        .cyber-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            position: relative;
+        }
+        
+        .cyber-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: cyber-line 2s linear infinite;
+        }
+        
+        @keyframes cyber-line {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body class="gradient-bg architectural-grid antialiased cyber-grid">
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="flex flex-col items-center">
+            <div class="loader-spinner"></div>
+            <p class="mt-4 text-lg gradient-text typewriter">Initializing Architectural Experience</p>
+        </div>
+    </div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Custom Cursor -->
+    <div class="cursor-follower" id="cursorFollower"></div>
+    
+    <!-- Three.js Canvas -->
+    <div class="canvas-container" id="canvasContainer"></div>
+    
+    <!-- Particles Container -->
+    <div class="particles-container" id="particles-js"></div>
+    
+    <!-- Matrix Rain -->
+    <canvas class="matrix-rain" id="matrixRain"></canvas>
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-5 px-6 lg:px-12 flex justify-between items-center transition-all duration-300">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg glass-effect architectural-shadow flex items-center justify-center magnetic-element">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <span class="text-sm font-semibold tracking-wide gradient-text">SS STUDIO</span>
+        </div>
+        
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#philosophy" class="hover:text-[#FFD700] transition-colors relative group">
+                <span class="text-glow">Philosophy</span>
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FFD700] transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="#projects" class="hover:text-[#FFD700] transition-colors relative group">
+                <span class="text-glow">Projects</span>
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FFD700] transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="#process" class="hover:text-[#FFD700] transition-colors relative group">
+                <span class="text-glow">Process</span>
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FFD700] transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="#awards" class="hover:text-[#FFD700] transition-colors relative group">
+                <span class="text-glow">Recognition</span>
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FFD700] transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="#contact" class="hover:text-[#FFD700] transition-colors relative group">
+                <span class="text-glow">Contact</span>
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FFD700] transition-all duration-300 group-hover:w-full"></span>
+            </a>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <button class="md:hidden p-2 rounded-lg glass-effect architectural-shadow">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="cyber-button magnetic-element">
+                INITIATE PROJECT
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen relative flex items-center justify-center overflow-hidden pt-16 scroll-snap-child">
+        <div class="halo-effect absolute inset-0 pointer-events-none"></div>
+        
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-[#FFD700]/10 blur-3xl floating-animation"></div>
+            <div class="absolute bottom-1/3 right-1/4 w-96 h-96 rounded-full bg-white/5 blur-3xl floating-animation" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-[#FFD700]/5 blur-3xl pulse-animation"></div>
+        </div>
+        
+        <!-- Signature Spine Animation -->
+        <svg class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl opacity-70 pointer-events-none" viewBox="0 0 1200 600" aria-hidden="true">
+            <path class="signature-spine" d="M50 450 C200 200, 400 150, 600 300 C750 450, 900 350, 1150 150" 
+                  stroke-dasharray="2000" stroke-dashoffset="2000">
+                <animate attributeName="stroke-dashoffset" from="2000" to="0" dur="3s" fill="freeze" begin="0.5s" />
+            </path>
+        </svg>
+        
+        <!-- Content -->
+        <div class="relative z-10 max-w-6xl w-full px-6 lg:px-12">
+            <div class="construct-animation opacity-0 glass-effect rounded-2xl border border-white/30 p-10 sm:p-14 lg:p-20 architectural-shadow hologram-effect">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h1 class="text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-glow-strong neon-text">
+                        SS STUDIO
+                    </h1>
+                    <div class="h-1 w-24 bg-[#FFD700] mx-auto my-6 cyber-line"></div>
+                    <p class="mt-4 text-xl sm:text-2xl leading-relaxed text-gray-300">
+                        Salihah Shafii Designs — <span class="font-semibold text-white gradient-text">Architectural Innovation Beyond Time</span>
+                    </p>
+                    <p class="mt-6 text-lg text-gray-400 max-w-2xl mx-auto">
+                        Where every line tells a story, every curve embodies strength, and every space transforms human experience.
+                    </p>
+                    
+                    <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#projects" class="micro-interaction gradient-border inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl shadow border border-gray-700 bg-white/5 font-medium transition-all duration-300">
+                            <span class="text-glow">Explore Signature Projects</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        
+                        <a href="#philosophy" class="micro-interaction inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl border border-transparent bg-gradient-to-r from-[#FFD700] to-[#FFEC8B] text-[#0A0F1A] shadow-lg font-medium transition-all duration-300">
+                            <span class="font-bold">The Architectural Manifesto</span>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 text-sm text-gray-500 flex flex-wrap justify-center gap-6">
+                        <span class="text-glow">World Architecture Day 2025</span>
+                        <span class="text-[#FFD700]">•</span>
+                        <span class="text-glow">Design for Strength</span>
+                        <span class="text-[#FFD700]">•</span>
+                        <span class="text-glow">Beyond Eternity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center">
+            <span class="text-xs text-gray-500 mb-2 text-glow">SCROLL TO DISCOVER</span>
+            <div class="w-px h-12 bg-gray-700">
+                <div class="w-full h-3 bg-[#FFD700] rounded-full floating-animation"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="py-24 px-6 lg:px-12 relative overflow-hidden scroll-snap-child">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="construct-animation opacity-0">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-6 text-glow">
+                        The Architectural Manifesto
+                    </h2>
+                    <div class="h-1 w-20 bg-[#FFD700] mb-8 cyber-line"></div>
+                    
+                    <p class="text-lg text-gray-300 mb-6">
+                        Architecture is not merely about buildings; it's about crafting experiences that resonate with the human spirit. Our philosophy centers on creating spaces that tell stories, evoke emotions, and stand as testaments to innovation.
+                    </p>
+                    
+                    <p class="text-lg text-gray-300 mb-8">
+                        Each project begins as a dialogue between form and function, material and light, tradition and innovation. The result is architecture that doesn't just exist in space but transforms it.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <span class="px-4 py-2 rounded-full glass-effect text-sm font-medium border border-white/10 text-glow">Strength in Design</span>
+                        <span class="px-4 py-2 rounded-full glass-effect text-sm font-medium border border-white/10 text-glow">Timeless Innovation</span>
+                        <span class="px-4 py-2 rounded-full glass-effect text-sm font-medium border border-white/10 text-glow">Human-Centered Spaces</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-[#FFD700]/10 flex items-center justify-center">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-gray-400 text-glow">"We don't just design buildings; we craft experiences that elevate the human spirit."</p>
+                    </div>
+                </div>
+                
+                <div class="construct-animation opacity-0 relative">
+                    <div class="rounded-2xl overflow-hidden architectural-shadow perspective-1000 holographic-card">
+                        <div class="aspect-[4/3] bg-gradient-to-br from-[#0A0F1A] to-[#1a2536] flex items-center justify-center transform-3d">
+                            <div class="text-center text-white p-8">
+                                <div class="w-20 h-20 rounded-full bg-[#FFD700]/20 flex items-center justify-center mx-auto mb-6">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" class="text-[#FFD700]">
+                                        <path d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-2 text-glow">Architectural Integrity</h3>
+                                <p class="text-white/70">The foundation of every design decision</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating elements -->
+                    <div class="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-[#FFD700]/10 floating-animation"></div>
+                    <div class="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-white/5 floating-animation" style="animation-delay: 2s;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 px-6 lg:px-12 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl glass-effect architectural-shadow holographic-card">
+                    <div class="text-4xl font-bold text-[#FFD700] mb-2 counter text-glow" data-target="127">0</div>
+                    <p class="text-gray-400 text-glow">Projects Completed</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl glass-effect architectural-shadow holographic-card">
+                    <div class="text-4xl font-bold text-[#FFD700] mb-2 counter text-glow" data-target="42">0</div>
+                    <p class="text-gray-400 text-glow">International Awards</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl glass-effect architectural-shadow holographic-card">
+                    <div class="text-4xl font-bold text-[#FFD700] mb-2 counter text-glow" data-target="15">0</div>
+                    <p class="text-gray-400 text-glow">Years of Excellence</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl glass-effect architectural-shadow holographic-card">
+                    <div class="text-4xl font-bold text-[#FFD700] mb-2 counter text-glow" data-target="28">0</div>
+                    <p class="text-gray-400 text-glow">Countries Served</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 lg:px-12 relative overflow-hidden scroll-snap-child">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 text-glow">
+                    Signature Projects
+                </h2>
+                <div class="h-1 w-20 bg-[#FFD700] mx-auto mb-6 cyber-line"></div>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto text-glow">
+                    A curated selection of architectural masterpieces that redefine spaces and challenge conventions.
+                </p>
+            </div>
+            
+            <div class="masonry-grid">
+                <!-- Project 1 -->
+                <div class="masonry-item construct-animation opacity-0 group relative rounded-2xl overflow-hidden glass-effect architectural-shadow micro-interaction transition-all duration-500 holographic-card">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#0A0F1A] to-[#2d3748] relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" class="text-white/20">
+                                <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 9h6M9 15h6M9 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent text-white transform translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                            <h3 class="text-xl font-bold text-glow">Zayed National Museum</h3>
+                            <p class="text-white/80 text-sm mt-1">Abu Dhabi</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 mb-4">A monumental study of curves, light wells, and cultural narrative in architectural form.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span class="text-glow">Foster + Partners</span>
+                            <span class="text-[#FFD700]">2025</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="masonry-item construct-animation opacity-0 group relative rounded-2xl overflow-hidden glass-effect architectural-shadow micro-interaction transition-all duration-500 holographic-card">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#0A0F1A] to-[#2d3748] relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" class="text-white/20">
+                                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent text-white transform translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                            <h3 class="text-xl font-bold text-glow">Uzbekistan Pavilion</h3>
+                            <p class="text-white/80 text-sm mt-1">Expo 2025 Osaka</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 mb-4">Material experiments and modular geometry celebrating cultural heritage through contemporary design.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span class="text-glow">Atelier Brückner</span>
+                            <span class="text-[#FFD700]">2025</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="masonry-item construct-animation opacity-0 group relative rounded-2xl overflow-hidden glass-effect architectural-shadow micro-interaction transition-all duration-500 holographic-card">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#0A0F1A] to-[#2d3748] relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" class="text-white/20">
+                                <path d="M8 7V3m8 4V3M6 21h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 3.4V7M8 3.4V7M3 11h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent text-white transform translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                            <h3 class="text-xl font-bold text-glow">Stuttgart Station</h3>
+                            <p class="text-white/80 text-sm mt-1">Germany</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 mb-4">Revolutionizing connectivity with daylight optimization and sustainable green concourses.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span class="text-glow">Ingenhoven Associates</span>
+                            <span class="text-[#FFD700]">2024</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="masonry-item construct-animation opacity-0 group relative rounded-2xl overflow-hidden glass-effect architectural-shadow micro-interaction transition-all duration-500 holographic-card">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#0A0F1A] to-[#2d3748] relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" class="text-white/20">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent text-white transform translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                            <h3 class="text-xl font-bold text-glow">Luminous Residence</h3>
+                            <p class="text-white/80 text-sm mt-1">California</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 mb-4">A study in light and shadow, creating dynamic living spaces that evolve throughout the day.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span class="text-glow">SS Studio</span>
+                            <span class="text-[#FFD700]">2023</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="masonry-item construct-animation opacity-0 group relative rounded-2xl overflow-hidden glass-effect architectural-shadow micro-interaction transition-all duration-500 holographic-card">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#0A0F1A] to-[#2d3748] relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" class="text-white/20">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent text-white transform translate-y-10 opacity-0 group-hover:translateY-0 group-hover:opacity-100 transition-all duration-500">
+                            <h3 class="text-xl font-bold text-glow">Community Nexus</h3>
+                            <p class="text-white/80 text-sm mt-1">Singapore</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 mb-4">A social architecture project focused on creating interconnected community spaces.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span class="text-glow">WOHA Architects</span>
+                            <span class="text-[#FFD700]">2024</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="masonry-item construct-animation opacity-0 group relative rounded-2xl overflow-hidden glass-effect architectural-shadow micro-interaction transition-all duration-500 holographic-card">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#0A0F1A] to-[#2d3748] relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" class="text-white/20">
+                                <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent text-white transform translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                            <h3 class="text-xl font-bold text-glow">Urban Library</h3>
+                            <p class="text-white/80 text-sm mt-1">New York</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 mb-4">Reimagining the public library as a dynamic urban hub for knowledge and community.</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span class="text-glow">Snøhetta</span>
+                            <span class="text-[#FFD700]">2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center gap-3 px-6 py-3 rounded-xl glass-effect hover:bg-white/10 font-medium transition-colors micro-interaction">
+                    <span class="text-glow">View All Projects</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 px-6 lg:px-12 relative overflow-hidden scroll-snap-child">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 text-glow">
+                    The Design Process
+                </h2>
+                <div class="h-1 w-20 bg-[#FFD700] mx-auto mb-6 cyber-line"></div>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto text-glow">
+                    Our methodology transforms visionary concepts into architectural reality through a rigorous, iterative process.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl glass-effect architectural-shadow micro-interaction transition-all duration-500 holographic-card">
+                    <div class="w-16 h-16 rounded-full bg-[#FFD700]/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-[#FFD700] text-glow">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-glow">Concept</h3>
+                    <p class="text-gray-400">Visionary ideation and contextual analysis to establish the foundational narrative.</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl glass-effect architectural-shadow micro-interaction transition-all duration-500 holographic-card">
+                    <div class="w-16 h-16 rounded-full bg-[#FFD700]/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-[#FFD700] text-glow">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-glow">Development</h3>
+                    <p class="text-gray-400">Material exploration, structural innovation, and iterative design refinement.</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl glass-effect architectural-shadow micro-interaction transition-all duration-500 holographic-card">
+                    <div class="w-16 h-16 rounded-full bg-[#FFD700]/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-[#FFD700] text-glow">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-glow">Execution</h3>
+                    <p class="text-gray-400">Precision implementation with attention to craft, detail, and material integrity.</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6 rounded-2xl glass-effect architectural-shadow micro-interaction transition-all duration-500 holographic-card">
+                    <div class="w-16 h-16 rounded-full bg-[#FFD700]/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-[#FFD700] text-glow">4</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-glow">Legacy</h3>
+                    <p class="text-gray-400">Creating timeless spaces that endure and inspire for generations to come.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards" class="py-24 px-6 lg:px-12 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 text-glow">
+                    Global Recognition
+                </h2>
+                <div class="h-1 w-20 bg-[#FFD700] mx-auto mb-6 cyber-line"></div>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto text-glow">
+                    Celebrated internationally for innovation, sustainability, and design excellence.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="construct-animation opacity-0 text-center p-6">
+                    <div class="w-20 h-20 rounded-full bg-[#FFD700]/10 flex items-center justify-center mx-auto mb-4">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" class="text-[#FFD700]">
+                            <path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold mb-2 text-glow">Aga Khan Award</h3>
+                    <p class="text-sm text-gray-500 text-glow">2024</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6">
+                    <div class="w-20 h-20 rounded-full bg-[#FFD700]/10 flex items-center justify-center mx-auto mb-4">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" class="text-[#FFD700]">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold mb-2 text-glow">RIBA International</h3>
+                    <p class="text-sm text-gray-500 text-glow">2023</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6">
+                    <div class="w-20 h-20 rounded-full bg-[#FFD700]/10 flex items-center justify-center mx-auto mb-4">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" class="text-[#FFD700]">
+                            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold mb-2 text-glow">World Architecture</h3>
+                    <p class="text-sm text-gray-500 text-glow">2022</p>
+                </div>
+                
+                <div class="construct-animation opacity-0 text-center p-6">
+                    <div class="w-20 h-20 rounded-full bg-[#FFD700]/10 flex items-center justify-center mx-auto mb-4">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" class="text-[#FFD700]">
+                            <path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold mb-2 text-glow">Architizer A+</h3>
+                    <p class="text-sm text-gray-500 text-glow">2021</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 lg:px-12 relative overflow-hidden scroll-snap-child">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="construct-animation opacity-0">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-6 text-glow">
+                        Begin the Dialogue
+                    </h2>
+                    <div class="h-1 w-20 bg-[#FFD700] mb-8 cyber-line"></div>
+                    
+                    <p class="text-lg text-gray-300 mb-8 text-glow">
+                        Every great architectural journey begins with a conversation. Let's discuss how we can transform your vision into a timeless reality.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg glass-effect architectural-shadow flex items-center justify-center">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12 13a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-glow">Studio Location</p>
+                                <p class="text-gray-400 text-glow">Dubai Design District, UAE</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg glass-effect architectural-shadow flex items-center justify-center">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-glow">Contact</p>
+                                <p class="text-gray-400 text-glow">+971 4 123 4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg glass-effect architectural-shadow flex items-center justify-center">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-glow">Email</p>
+                                <p class="text-gray-400 text-glow">contact@ssstudio.design</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="construct-animation opacity-0 glass-effect rounded-2xl p-8 border border-white/10 architectural-shadow holographic-card">
+                    <form action="https://formspree.io/f/your-form-id" method="POST" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-2 text-glow">Name</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-[#FFD700] focus:ring-1 focus:ring-[#FFD700] outline-none transition-colors text-white" placeholder="Your name" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-2 text-glow">Email</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-[#FFD700] focus:ring-1 focus:ring-[#FFD700] outline-none transition-colors text-white" placeholder="Your email" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="project" class="block text-sm font-medium mb-2 text-glow">Project Type</label>
+                            <select id="project" name="project-type" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-[#FFD700] focus:ring-1 focus:ring-[#FFD700] outline-none transition-colors text-white">
+                                <option value="">Select project type</option>
+                                <option value="residential">Residential</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="cultural">Cultural</option>
+                                <option value="hospitality">Hospitality</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-2 text-glow">Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-[#FFD700] focus:ring-1 focus:ring-[#FFD700] outline-none transition-colors text-white" placeholder="Tell us about your vision..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 rounded-lg bg-gradient-to-r from-[#FFD700] to-[#FFEC8B] text-[#0A0F1A] font-semibold hover:from-[#c0994f] hover:to-[#d4b57a] transition-colors micro-interaction">
+                            <span class="font-bold">Begin Collaboration</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 lg:px-12 bg-[#05080F] text-white/70">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-lg glass-effect flex items-center justify-center">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="text-lg font-semibold gradient-text">SS STUDIO</span>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-sm text-glow">© 2025 SS Studio Salihah Shafii Designs. All rights reserved.</p>
+                    <p class="text-xs text-white/50 mt-2 text-glow">Architectural Innovation Beyond Time</p>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-white/70 hover:text-[#FFD700] transition-colors">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-[#FFD700] transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-[#FFD700] transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-[#FFD700] transition-colors">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 1000);
+        });
+
+        // Progress Bar
+        window.addEventListener('scroll', function() {
+            const winHeight = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollPercent = (scrollTop / (docHeight - winHeight)) * 100;
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+        });
+
+        // Custom Cursor
+        const cursorFollower = document.getElementById('cursorFollower');
+        document.addEventListener('mousemove', function(e) {
+            cursorFollower.style.left = e.clientX + 'px';
+            cursorFollower.style.top = e.clientY + 'px';
+        });
+
+        // Magnetic Elements
+        const magneticElements = document.querySelectorAll('.magnetic-element');
+        magneticElements.forEach(element => {
+            element.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const deltaX = (x - centerX) / centerX;
+                const deltaY = (y - centerY) / centerY;
+                
+                this.style.transform = `translate(${deltaX * 10}px, ${deltaY * 10}px)`;
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounter = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(animateCounter, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        };
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = entry.target.dataset.delay || '0s';
+                    entry.target.classList.add('construct-animation');
+                    
+                    // Trigger counter animation when stats section is in view
+                    if (entry.target.classList.contains('counter')) {
+                        animateCounter();
+                    }
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with the construct-animation class
+        document.querySelectorAll('.construct-animation').forEach((el, index) => {
+            el.dataset.delay = `${index * 0.1}s`;
+            observer.observe(el);
+        });
+
+        // Parallax effect for signature spine
+        window.addEventListener('mousemove', function(e) {
+            const signature = document.querySelector('.signature-spine');
+            const x = (e.clientX / window.innerWidth) * 20 - 10;
+            const y = (e.clientY / window.innerHeight) * 20 - 10;
+            
+            if (signature) {
+                signature.style.transform = `translate(${x}px, ${y}px)`;
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Here you would typically send the form data to Formspree
+                // For demonstration, we'll just show an alert
+                alert('Thank you for your message! We will get back to you soon.');
+                form.reset();
+            });
+        }
+
+        // Three.js Background
+        function initThreeJS() {
+            const container = document.getElementById('canvasContainer');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+            
+            // Create architectural wireframe geometry
+            const geometry = new THREE.BoxGeometry(1, 1, 1);
+            const material = new THREE.MeshBasicMaterial({ 
+                color: 0xFFD700, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.1
+            });
+            
+            const cubes = [];
+            for (let i = 0; i < 50; i++) {
+                const cube = new THREE.Mesh(geometry, material);
+                cube.position.x = Math.random() * 100 - 50;
+                cube.position.y = Math.random() * 100 - 50;
+                cube.position.z = Math.random() * 100 - 50;
+                cube.rotation.x = Math.random() * Math.PI;
+                cube.rotation.y = Math.random() * Math.PI;
+                cube.scale.setScalar(Math.random() * 3 + 1);
+                scene.add(cube);
+                cubes.push(cube);
+            }
+            
+            camera.position.z = 30;
+            
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                cubes.forEach(cube => {
+                    cube.rotation.x += 0.001;
+                    cube.rotation.y += 0.002;
+                });
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            window.addEventListener('resize', function() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // Initialize Three.js when page loads
+        window.addEventListener('load', initThreeJS);
+        
+        // Particles.js Background
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#FFD700" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#FFD700",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            }
+        });
+        
+        // Matrix Rain Effect
+        function initMatrixRain() {
+            const canvas = document.getElementById('matrixRain');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@%&";
+            const charArray = chars.split("");
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = [];
+            
+            for (let i = 0; i < columns; i++) {
+                drops[i] = 1;
+            }
+            
+            function draw() {
+                ctx.fillStyle = "rgba(10, 15, 26, 0.04)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = "#FFD700";
+                ctx.font = fontSize + "px monospace";
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = charArray[Math.floor(Math.random() * charArray.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(draw, 33);
+            
+            window.addEventListener('resize', function() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+        
+        // Initialize Matrix Rain
+        window.addEventListener('load', initMatrixRain);
+        
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+        
+        // Animate elements on scroll
+        gsap.utils.toArray('.construct-animation').forEach(el => {
+            gsap.fromTo(el, {
+                opacity: 0,
+                y: 50
+            }, {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 80%',
+                    end: 'bottom 20%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+        
+        // Text animations
+        gsap.to(".typewriter", {
+            text: "Initializing Architectural Experience...",
+            duration: 3,
+            ease: "none",
+            delay: 0.5
+        });
+    </script>
+</body>
+</html>

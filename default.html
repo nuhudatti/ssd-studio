@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SS STUDIO — Salihah Shafii Designs</title>
+
+  <!-- Tailwind CDN (prototype) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts (replace with local/preload in production) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Cormorant+Garamond:wght@400;700&display=swap" rel="stylesheet">
+
+  <meta name="description" content="SS STUDIO — Salihah Shafii Designs. Architectural Innovation Beyond Time. Explore philosophy, signature projects, process, and schedule a consultation.">
+
+  <style>
+    :root{
+      --accent: #D4A95F; /* warm gold */
+      --bg: #F7F6F3; /* paper */
+      --ink: #0F1724; /* graphite */
+      --muted: #8A8F92;
+      --glass: rgba(255,255,255,0.6);
+      --card: rgba(255,255,255,0.9);
+    }
+
+    [data-theme="dark"]{
+      --bg: #08121A;
+      --ink: #E8EEF2;
+      --muted: #9AA6AE;
+      --card: rgba(4,6,8,0.6);
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    html,body{height:100%;}
+    body { background:var(--bg); color:var(--ink); font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; }
+
+    /* signature path styles */
+    .sig-path { stroke: var(--ink); stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .sig-draw { transition: stroke-dashoffset 1.6s cubic-bezier(.2,.9,.2,1); }
+
+    /* reduced motion respect */
+    @media (prefers-reduced-motion: reduce){ * { animation: none !important; transition: none !important; } }
+
+    /* reveal animation */
+    .reveal { animation: revealUp .75s cubic-bezier(.2,.9,.2,1) both; }
+    @keyframes revealUp { from { opacity:0; transform: translateY(18px) scale(.995);} to {opacity:1; transform:none;} }
+
+    /* micro-room modal basics */
+    .modal-backdrop { background: linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.8)); }
+
+    /* small visual helpers */
+    .glass-card { background: var(--card); backdrop-filter: blur(6px); border: 1px solid rgba(15,23,36,0.06); }
+
+    /* small accessibility focus styles */
+    :focus { outline: 3px solid rgba(212,169,95,0.12); outline-offset: 3px; }
+
+  </style>
+</head>
+<body class="antialiased text-gray-900" data-theme="light">
+
+  <!-- SITE SHELL -->
+  <div id="site" class="min-h-screen flex flex-col">
+
+    <!-- NAV -->
+    <header class="sticky top-4 z-50 px-6 lg:px-12">
+      <nav class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <a href="#" class="inline-flex items-center gap-3" aria-label="SS Studio Home">
+            <div class="w-10 h-10 rounded-lg glass-card flex items-center justify-center shadow-sm">
+              <!-- minimal mark / replace with vector logo -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M3 12h18M12 3v18" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="text-sm font-semibold tracking-tight">SS STUDIO</span>
+          </a>
+
+          <ul class="hidden md:flex items-center gap-6 ml-6 text-sm text-gray-700">
+            <li><a class="hover:underline" href="#philosophy">Philosophy</a></li>
+            <li><a class="hover:underline" href="#projects">Projects</a></li>
+            <li><a class="hover:underline" href="#process">Process</a></li>
+            <li><a class="hover:underline" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button id="themeToggle" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg border glass-card text-sm">Theme</button>
+          <a href="#schedule" id="scheduleBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-gray-900 to-gray-700 text-white text-sm shadow">Schedule Consultation</a>
+
+          <!-- mobile menu toggle (simple) -->
+          <button id="menuBtn" class="md:hidden ml-2 p-2 rounded-md glass-card" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- mobile menu (hidden by default) -->
+      <div id="mobileMenu" class="hidden md:hidden max-w-7xl mx-auto mt-3 px-6">
+        <div class="bg-white rounded-xl p-4 glass-card">
+          <ul class="flex flex-col gap-3 text-sm">
+            <li><a href="#philosophy">Philosophy</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main class="flex-1">
+      <section class="relative min-h-[78vh] flex items-center justify-center overflow-hidden px-6 lg:px-12">
+
+        <!-- Procedural subtle grid + halo -->
+        <div class="absolute inset-0 pointer-events-none">
+          <svg class="w-full h-full" preserveAspectRatio="none">
+            <defs>
+              <pattern id="pg" width="140" height="140" patternUnits="userSpaceOnUse">
+                <path d="M140 0H0V140" fill="none" stroke="rgba(15,23,36,0.03)" stroke-width="1"></path>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#pg)"></rect>
+          </svg>
+        </div>
+
+        <!-- Signature spine (SVG). Replace path with the real signature vector path. -->
+        <svg id="signature-spine" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-60 pointer-events-none max-w-none" width="1600" height="800" viewBox="0 0 1600 800" aria-hidden>
+          <!-- TODO: replace the d attribute below with Salihah Shafii's real signature SVG path for the 'spine' -->
+          <path id="sigPath" class="sig-path sig-draw" d="M60 420 C260 160, 560 140, 760 300 C900 420, 1060 380, 1500 150"/>
+        </svg>
+
+        <div class="z-10 w-full max-w-6xl">
+          <div class="glass-card p-8 sm:p-12 rounded-2xl shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold" style="font-family: 'Cormorant Garamond', serif;">SS STUDIO</h1>
+                <p class="mt-3 text-lg sm:text-xl text-gray-700">Salihah Shafii Designs — <span class="font-semibold">Architectural Innovation Beyond Time</span></p>
+
+                <p class="mt-6 text-sm text-gray-600">Where every line tells a story, every curve embodies strength, and every space transforms human experience.</p>
+
+                <div class="mt-8 flex flex-wrap gap-3">
+                  <a href="#projects" class="inline-flex items-center gap-2 px-4 py-3 rounded-lg border bg-white/95 text-sm">Explore Signature Projects</a>
+                  <a href="#schedule" class="inline-flex items-center gap-2 px-4 py-3 rounded-lg border text-sm">The Architectural Manifesto</a>
+                </div>
+
+                <div class="mt-6 text-xs text-gray-500">World Architecture Day 2025 • Design for Strength • Beyond Eternity</div>
+              </div>
+
+              <div class="relative">
+                <!-- a subtle showcase block: replace with carousel or 3D preview in production -->
+                <div class="w-full h-56 sm:h-64 lg:h-72 bg-gray-100 rounded-xl overflow-hidden border border-gray-100">
+                  <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=60" alt="Hero image" class="w-full h-full object-cover">
+                </div>
+
+                <!-- signature label overlay -->
+                <div class="absolute bottom-4 left-4 bg-white/85 backdrop-blur-sm rounded-md px-3 py-2 border text-xs shadow">SS STUDIO — Signature</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- small cue to scroll -->
+          <div class="mt-6 text-center text-sm text-gray-500">SCROLL TO DISCOVER</div>
+        </div>
+      </section>
+
+      <!-- PHILOSOPHY / MANIFESTO -->
+      <section id="philosophy" class="py-14 px-6 lg:px-12">
+        <div class="max-w-6xl mx-auto">
+          <div class="grid lg:grid-cols-2 gap-8 items-start">
+            <div class="reveal">
+              <h2 class="text-2xl font-semibold">The Architectural Manifesto</h2>
+              <p class="mt-4 text-gray-700">Architecture is not merely about buildings; it's about crafting experiences that resonate with the human spirit. Our philosophy centers on creating spaces that tell stories, evoke emotions, and stand as testaments to innovation.</p>
+
+              <ul class="mt-6 space-y-3 text-gray-600">
+                <li>• Strength in Design</li>
+                <li>• Timeless Innovation</li>
+                <li>• Human-Centered Spaces</li>
+              </ul>
+            </div>
+
+            <div class="reveal">
+              <h3 class="text-lg font-medium">Beyond Eternity</h3>
+              <p class="mt-3 text-gray-700">Each project begins as a dialogue between form and function, material and light, tradition and innovation. The result is architecture that doesn't just exist in space but transforms it.</p>
+
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="glass-card p-4 rounded-lg">
+                  <div class="text-sm font-semibold">World Architecture Day 2025</div>
+                  <div class="text-xs text-gray-500">Design for Strength</div>
+                </div>
+
+                <div class="glass-card p-4 rounded-lg">
+                  <div class="text-sm font-semibold">References & Inspirations</div>
+                  <div class="text-xs text-gray-500">Zayed Museum · Osaka Pavilion · Stuttgart Station · Shanghai Opera</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="py-12 px-6 lg:px-12 bg-white">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-semibold">Signature Projects</h2>
+            <a href="#" class="text-sm text-gray-600">View All Projects →</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- PROJECT CARD - clickable to open micro-room -->
+            <article class="group rounded-xl overflow-hidden border border-gray-100 shadow-sm" data-project='{"title":"Zayed National Museum","location":"Abu Dhabi","year":"2025","desc":"A monumental study of curves, light wells, and cultural narrative in architectural form.","images":["https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=60","https://images.unsplash.com/photo-1505691723518-36a57a6a3d90?auto=format&fit=crop&w=1400&q=60"]}'>
+              <button class="w-full text-left project-open">
+                <img class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=60" alt="Zayed Museum">
+                <div class="p-6 bg-white">
+                  <h3 class="font-semibold">Zayed National Museum</h3>
+                  <p class="mt-2 text-sm text-gray-600">A monumental study of curves, light wells, and cultural narrative in architectural form.</p>
+                  <div class="mt-4 text-xs text-gray-500">Foster + Partners • 2025 • Abu Dhabi</div>
+                </div>
+              </button>
+            </article>
+
+            <article class="group rounded-xl overflow-hidden border border-gray-100 shadow-sm" data-project='{"title":"Uzbekistan Pavilion","location":"Expo 2025 Osaka","year":"2025","desc":"Material experiments and modular geometry celebrating cultural heritage through contemporary design.","images":["https://images.unsplash.com/photo-1506197608449-14ec4f8bf1e4?auto=format&fit=crop&w=1400&q=60"]}'>
+              <button class="w-full text-left project-open">
+                <img class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1506197608449-14ec4f8bf1e4?auto=format&fit=crop&w=1400&q=60" alt="Uzbekistan Pavilion">
+                <div class="p-6 bg-white">
+                  <h3 class="font-semibold">Uzbekistan Pavilion</h3>
+                  <p class="mt-2 text-sm text-gray-600">Material experiments and modular geometry celebrating cultural heritage through contemporary design.</p>
+                  <div class="mt-4 text-xs text-gray-500">Atelier Brückner • 2025 • Osaka</div>
+                </div>
+              </button>
+            </article>
+
+            <article class="group rounded-xl overflow-hidden border border-gray-100 shadow-sm" data-project='{"title":"Stuttgart Station","location":"Germany","year":"2024","desc":"Revolutionizing connectivity with daylight optimization and sustainable green concourses.","images":["https://images.unsplash.com/photo-1505691723518-36a57a6a3d90?auto=format&fit=crop&w=1400&q=60"]}'>
+              <button class="w-full text-left project-open">
+                <img class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1505691723518-36a57a6a3d90?auto=format&fit=crop&w=1400&q=60" alt="Stuttgart Station">
+                <div class="p-6 bg-white">
+                  <h3 class="font-semibold">Stuttgart Station</h3>
+                  <p class="mt-2 text-sm text-gray-600">Revolutionizing connectivity with daylight optimization and sustainable green concourses.</p>
+                  <div class="mt-4 text-xs text-gray-500">Ingenhoven Associates • 2024 • Germany</div>
+                </div>
+              </button>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section id="process" class="py-14 px-6 lg:px-12">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-2xl font-semibold">The Design Process</h2>
+          <p class="mt-3 text-gray-600">Our methodology transforms visionary concepts into architectural reality through a rigorous, iterative process.</p>
+
+          <ol class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+            <li class="glass-card p-6 rounded-lg">
+              <div class="text-2xl font-bold">1</div>
+              <div class="mt-2 font-semibold">Concept</div>
+              <p class="mt-2 text-gray-600 text-xs">Visionary ideation and contextual analysis to establish the foundational narrative.</p>
+            </li>
+
+            <li class="glass-card p-6 rounded-lg">
+              <div class="text-2xl font-bold">2</div>
+              <div class="mt-2 font-semibold">Development</div>
+              <p class="mt-2 text-gray-600 text-xs">Material exploration, structural innovation, and iterative design refinement.</p>
+            </li>
+
+            <li class="glass-card p-6 rounded-lg">
+              <div class="text-2xl font-bold">3</div>
+              <div class="mt-2 font-semibold">Execution</div>
+              <p class="mt-2 text-gray-600 text-xs">Precision implementation with attention to craft, detail, and material integrity.</p>
+            </li>
+
+            <li class="glass-card p-6 rounded-lg">
+              <div class="text-2xl font-bold">4</div>
+              <div class="mt-2 font-semibold">Legacy</div>
+              <p class="mt-2 text-gray-600 text-xs">Creating timeless spaces that endure and inspire for generations to come.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- CONTACT / SCHEDULE -->
+      <section id="contact" class="py-14 px-6 lg:px-12 bg-white">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+
+          <div class="reveal">
+            <h2 class="text-2xl font-semibold">Begin the Dialogue</h2>
+            <p class="mt-3 text-gray-600">Every great architectural journey begins with a conversation. Let's discuss how we can transform your vision into a timeless reality.</p>
+
+            <div class="mt-6 space-y-4 text-sm">
+              <div>
+                <div class="font-semibold">Studio Location</div>
+                <div class="text-gray-600">Dubai Design District, UAE</div>
+              </div>
+
+              <div>
+                <div class="font-semibold">Contact</div>
+                <div class="text-gray-600">+971 4 123 4567</div>
+              </div>
+
+              <div class="mt-4">
+                <a href="#schedule" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-gray-900 to-gray-700 text-white">Schedule Consultation</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="glass-card p-6 rounded-lg" aria-label="Contact form">
+            <div class="grid grid-cols-1 gap-3">
+              <label class="text-xs">Name <span class="text-red-500">*</span>
+                <input required name="name" class="mt-1 w-full rounded-md border px-3 py-2 text-sm" placeholder="Your name">
+              </label>
+
+              <label class="text-xs">Email <span class="text-red-500">*</span>
+                <input required type="email" name="email" class="mt-1 w-full rounded-md border px-3 py-2 text-sm" placeholder="you@email.com">
+              </label>
+
+              <label class="text-xs">Project Type
+                <select name="type" class="mt-1 w-full rounded-md border px-3 py-2 text-sm">
+                  <option>Residential</option>
+                  <option>Commercial</option>
+                  <option>Cultural / Museum</option>
+                  <option>Fit-Out</option>
+                </select>
+              </label>
+
+              <label class="text-xs">Message
+                <textarea name="message" rows="4" class="mt-1 w-full rounded-md border px-3 py-2 text-sm" placeholder="Tell us about your vision..."></textarea>
+              </label>
+
+              <div class="flex items-center gap-3">
+                <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-gray-900 to-gray-700 text-white">Begin Collaboration</button>
+                <button type="reset" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border">Clear</button>
+              </div>
+
+              <div id="formResult" class="text-sm text-green-600 hidden">Thanks — we'll get back to you within 3 business days.</div>
+            </div>
+          </form>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-8 px-6 lg:px-12">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+        <div>SS STUDIO — Salihah Shafii Designs © 2025. All rights reserved.</div>
+        <div class="flex items-center gap-4">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Credits</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- MICRO-ROOM / PROJECT MODAL TEMPLATE -->
+  <template id="projectTemplate">
+    <div class="fixed inset-0 z-60 flex items-center justify-center modal-backdrop p-6">
+      <div class="max-w-6xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
+        <div class="flex items-start justify-between p-4 border-b">
+          <div>
+            <h3 id="projTitle" class="text-lg font-semibold"></h3>
+            <div id="projMeta" class="text-xs text-gray-500"></div>
+          </div>
+          <div>
+            <button aria-label="Close project" id="projClose" class="p-2 rounded-md">✕</button>
+          </div>
+        </div>
+
+        <div class="p-6 grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2">
+            <div id="projGallery" class="w-full h-80 bg-gray-100 rounded-lg overflow-hidden mb-4">
+              <img id="projHeroImg" src="" alt="Project image" class="w-full h-full object-cover">
+            </div>
+
+            <div>
+              <p id="projDesc" class="text-sm text-gray-700"></p>
+            </div>
+
+            <div class="mt-4">
+              <label class="text-xs">Time Capsule (scrub to reveal)</label>
+              <input id="timeSlider" type="range" min="0" max="100" value="0" class="w-full mt-2">
+            </div>
+          </div>
+
+          <aside class="p-4 glass-card rounded-lg">
+            <div class="text-sm font-semibold">Project Details</div>
+            <div id="projDetails" class="text-xs text-gray-600 mt-2"></div>
+            <div class="mt-4">
+              <a id="projContact" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-900 text-white text-sm">Inquire about this project</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    // -------------------------
+    // UI behaviors: small interactive scaffolding
+    // -------------------------
+
+    // Signature draw animation
+    (function(){
+      const path = document.getElementById('sigPath');
+      if(!path) return;
+      const length = path.getTotalLength();
+      path.style.strokeDasharray = length;
+      path.style.strokeDashoffset = length;
+      // reveal after a slight delay
+      requestAnimationFrame(()=> setTimeout(()=> path.style.strokeDashoffset = '0', 300));
+    })();
+
+    // Mouse parallax (hero)
+    (function(){
+      const spine = document.getElementById('signature-spine');
+      const heroShell = document.querySelector('main section');
+      if(!spine || !heroShell) return;
+
+      window.addEventListener('mousemove', (e) => {
+        const cx = window.innerWidth/2;
+        const cy = window.innerHeight/2;
+        const dx = (e.clientX - cx);
+        const dy = (e.clientY - cy);
+        spine.style.transform = `translate3d(${dx*0.015}px, ${dy*0.01}px, 0)`;
+      });
+    })();
+
+    // Intersection reveal for sections
+    (function(){
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting) e.target.classList.add('reveal');
+        });
+      }, {threshold: 0.12});
+
+      document.querySelectorAll('.reveal, section, article').forEach(el=> io.observe(el));
+    })();
+
+    // Mobile menu toggle
+    (function(){
+      const btn = document.getElementById('menuBtn');
+      const menu = document.getElementById('mobileMenu');
+      btn.addEventListener('click', ()=> menu.classList.toggle('hidden'));
+    })();
+
+    // Theme toggle
+    (function(){
+      const btn = document.getElementById('themeToggle');
+      const root = document.body;
+      btn.addEventListener('click', ()=>{
+        const current = root.getAttribute('data-theme');
+        root.setAttribute('data-theme', current === 'light' ? 'dark' : 'light');
+      });
+    })();
+
+    // Contact form behavior (demo)
+    (function(){
+      const form = document.getElementById('contactForm');
+      const result = document.getElementById('formResult');
+      form.addEventListener('submit', (ev)=>{
+        ev.preventDefault();
+        // demo: show success message
+        result.classList.remove('hidden');
+        setTimeout(()=> result.classList.add('hidden'), 8000);
+        form.reset();
+      });
+    })();
+
+    // Project micro-room open/close
+    (function(){
+      const openBtns = document.querySelectorAll('.project-open');
+      const tpl = document.getElementById('projectTemplate');
+
+      openBtns.forEach(btn=> btn.addEventListener('click', (ev)=>{
+        ev.preventDefault();
+        const card = btn.closest('article');
+        const meta = JSON.parse(card.getAttribute('data-project'));
+        openProject(meta);
+      }));
+
+      function openProject(meta){
+        const node = tpl.content.cloneNode(true);
+        const modal = node.querySelector('div');
+        const title = node.getElementById('projTitle');
+        const metaEl = node.getElementById('projMeta');
+        const hero = node.getElementById('projHeroImg');
+        const desc = node.getElementById('projDesc');
+        const details = node.getElementById('projDetails');
+        const close = node.getElementById('projClose');
+        const slider = node.getElementById('timeSlider');
+
+        title.textContent = meta.title;
+        metaEl.textContent = `${meta.year} • ${meta.location}`;
+        hero.src = meta.images && meta.images.length ? meta.images[0] : '';
+        desc.textContent = meta.desc || '';
+        details.innerHTML = `<div class=\"text-xs\">${meta.title} — ${meta.year}</div>`;
+
+        // simple time-capsule behavior: switch images if present
+        const imgs = meta.images || [];
+        slider.addEventListener('input', ()=>{
+          const idx = Math.floor((slider.value / 100) * (imgs.length - 1));
+          hero.src = imgs[Math.max(0, idx)];
+        });
+
+        // append and focus
+        document.body.appendChild(modal);
+        document.body.style.overflow = 'hidden';
+        close.focus();
+
+        close.addEventListener('click', ()=> closeModal(modal));
+        modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(modal); });
+        window.addEventListener('keydown', function esc(e){ if(e.key === 'Escape'){ closeModal(modal); window.removeEventListener('keydown', esc);} });
+
+        function closeModal(node){
+          node.remove();
+          document.body.style.overflow = '';
+        }
+      }
+    })();
+
+    // Simple accessibility: ensure focus visible for keyboard users
+    (function(){
+      function handleFirstTab(e){
+        if(e.key === 'Tab'){
+          document.documentElement.classList.add('user-is-tabbing');
+          window.removeEventListener('keydown', handleFirstTab);
+        }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+
+  </script>
+
+</body>
+</html>

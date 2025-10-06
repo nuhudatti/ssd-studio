@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS STUDIO SALIHA SHAFII DESIGNS | Architectural Revolution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Cormorant+Garamond:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-blue: #00ffff;
+            --neon-green: #39ff14;
+            --neon-purple: #bf00ff;
+            --neon-yellow: #ffff00;
+            --deep-space: #0a0a16;
+            --electric-blue: #0066ff;
+            --matrix-green: #00ff41;
+        }
+        
+        body {
+            background-color: var(--deep-space);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .neon-glow {
+            text-shadow: 
+                0 0 5px currentColor,
+                0 0 10px currentColor,
+                0 0 15px currentColor,
+                0 0 20px currentColor;
+        }
+        
+        .cyber-border {
+            border: 1px solid var(--neon-blue);
+            box-shadow: 
+                0 0 10px var(--neon-blue),
+                inset 0 0 10px var(--neon-blue);
+        }
+        
+        .hologram-effect {
+            background: linear-gradient(45deg, 
+                rgba(255, 0, 255, 0.1) 0%, 
+                rgba(0, 255, 255, 0.1) 25%, 
+                rgba(0, 255, 0, 0.1) 50%, 
+                rgba(255, 255, 0, 0.1) 75%, 
+                rgba(255, 0, 255, 0.1) 100%);
+            background-size: 400% 400%;
+            animation: hologram 8s ease infinite;
+        }
+        
+        @keyframes hologram {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .matrix-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="black"/><path d="M0 0L100 100" stroke="%2300ff41" stroke-width="0.5"/><path d="M100 0L0 100" stroke="%2300ff41" stroke-width="0.5"/></svg>');
+        }
+        
+        .particle-network {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .cyber-grid {
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .neon-text-shadow {
+            text-shadow: 
+                0 0 5px currentColor,
+                0 0 10px currentColor,
+                0 0 20px currentColor,
+                0 0 40px currentColor;
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, -15px); }
+            100% { transform: translate(0, 0px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 5px var(--neon-blue); }
+            50% { box-shadow: 0 0 20px var(--neon-blue), 0 0 30px var(--neon-blue); }
+            100% { box-shadow: 0 0 5px var(--neon-blue); }
+        }
+        
+        .cyber-loader {
+            width: 80px;
+            height: 80px;
+            border: 5px solid transparent;
+            border-top: 5px solid var(--neon-pink);
+            border-right: 5px solid var(--neon-blue);
+            border-bottom: 5px solid var(--neon-green);
+            border-left: 5px solid var(--neon-yellow);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .cyber-card {
+            background: rgba(10, 10, 22, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 255, 0.2),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.4),
+                inset 0 0 30px rgba(0, 255, 255, 0.2);
+            border-color: rgba(255, 0, 255, 0.5);
+        }
+        
+        .architectural-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+        }
+        
+        .neon-button {
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .neon-button:hover {
+            background: var(--neon-blue);
+            color: var(--deep-space);
+            box-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+        }
+        
+        .neon-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .neon-button:hover::before {
+            left: 100%;
+        }
+        
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--neon-pink);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--neon-green);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 27px, 0); }
+            5% { clip: rect(66px, 9999px, 77px, 0); }
+            10% { clip: rect(25px, 9999px, 30px, 0); }
+            15% { clip: rect(17px, 9999px, 39px, 0); }
+            20% { clip: rect(85px, 9999px, 75px, 0); }
+            25% { clip: rect(7px, 9999px, 32px, 0); }
+            30% { clip: rect(48px, 9999px, 38px, 0); }
+            35% { clip: rect(52px, 9999px, 46px, 0); }
+            40% { clip: rect(33px, 9999px, 51px, 0); }
+            45% { clip: rect(63px, 9999px, 27px, 0); }
+            50% { clip: rect(23px, 9999px, 84px, 0); }
+            55% { clip: rect(71px, 9999px, 23px, 0); }
+            60% { clip: rect(44px, 9999px, 56px, 0); }
+            65% { clip: rect(38px, 9999px, 89px, 0); }
+            70% { clip: rect(27px, 9999px, 97px, 0); }
+            75% { clip: rect(59px, 9999px, 68px, 0); }
+            80% { clip: rect(19px, 9999px, 45px, 0); }
+            85% { clip: rect(86px, 9999px, 34px, 0); }
+            90% { clip: rect(12px, 9999px, 79px, 0); }
+            95% { clip: rect(63px, 9999px, 82px, 0); }
+            100% { clip: rect(53px, 9999px, 41px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            5% { clip: rect(52px, 9999px, 74px, 0); }
+            10% { clip: rect(79px, 9999px, 85px, 0); }
+            15% { clip: rect(75px, 9999px, 5px, 0); }
+            20% { clip: rect(67px, 9999px, 61px, 0); }
+            25% { clip: rect(14px, 9999px, 79px, 0); }
+            30% { clip: rect(1px, 9999px, 66px, 0); }
+            35% { clip: rect(86px, 9999px, 30px, 0); }
+            40% { clip: rect(23px, 9999px, 98px, 0); }
+            45% { clip: rect(85px, 9999px, 72px, 0); }
+            50% { clip: rect(71px, 9999px, 75px, 0); }
+            55% { clip: rect(2px, 9999px, 48px, 0); }
+            60% { clip: rect(30px, 9999px, 16px, 0); }
+            65% { clip: rect(59px, 9999px, 50px, 0); }
+            70% { clip: rect(41px, 9999px, 62px, 0); }
+            75% { clip: rect(2px, 9999px, 82px, 0); }
+            80% { clip: rect(47px, 9999px, 73px, 0); }
+            85% { clip: rect(3px, 9999px, 27px, 0); }
+            90% { clip: rect(26px, 9999px, 55px, 0); }
+            95% { clip: rect(42px, 9999px, 97px, 0); }
+            100% { clip: rect(38px, 9999px, 49px, 0); }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid var(--neon-blue);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--neon-blue) }
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="cyber-grid">
+    <!-- Particle Network Background -->
+    <div id="particle-network" class="particle-network"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 py-5 px-6 lg:px-12 flex justify-between items-center backdrop-blur-md bg-black/30 border-b border-cyan-500/30">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-lg bg-cyan-500/20 flex items-center justify-center cyber-border pulse-glow">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="text-cyan-400">
+                    <path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <span class="text-xl font-bold text-cyan-400 neon-text-shadow">SS STUDIO</span>
+        </div>
+        
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#philosophy" class="text-cyan-300 hover:text-pink-400 transition-colors duration-300 neon-glow">Philosophy</a>
+            <a href="#projects" class="text-cyan-300 hover:text-pink-400 transition-colors duration-300 neon-glow">Projects</a>
+            <a href="#process" class="text-cyan-300 hover:text-pink-400 transition-colors duration-300 neon-glow">Process</a>
+            <a href="#contact" class="text-cyan-300 hover:text-pink-400 transition-colors duration-300 neon-glow">Contact</a>
+        </div>
+        
+        <button class="neon-button">
+            Schedule Consultation
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen relative flex items-center justify-center overflow-hidden pt-20 parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+        <div class="absolute inset-0 bg-black/60"></div>
+        
+        <!-- Animated Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 rounded-full bg-pink-500/20 floating"></div>
+        <div class="absolute top-40 right-20 w-16 h-16 rounded-full bg-cyan-500/20 floating" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-40 left-1/4 w-24 h-24 rounded-full bg-green-500/20 floating" style="animation-delay: 2s;"></div>
+        
+        <!-- Content -->
+        <div class="relative z-10 max-w-6xl w-full px-6 lg:px-12 text-center">
+            <h1 class="text-6xl sm:text-8xl lg:text-9xl font-black mb-6" style="font-family: 'Orbitron', sans-serif;">
+                <span class="glitch-text text-cyan-400" data-text="SS STUDIO">SS STUDIO</span>
+            </h1>
+            
+            <div class="h-1 w-48 bg-gradient-to-r from-transparent via-cyan-400 to-transparent mx-auto my-8"></div>
+            
+            <p class="text-2xl sm:text-3xl lg:text-4xl mb-8 typewriter text-cyan-300 neon-glow">
+                Salihah Shafii Designs — Architectural Revolution Beyond Time
+            </p>
+            
+            <p class="text-xl text-cyan-200 max-w-3xl mx-auto mb-12">
+                Where every line tells a story, every curve embodies strength, and every space transforms human experience.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#projects" class="neon-button bg-cyan-500/10 text-cyan-300 border-cyan-300">
+                    Explore Signature Projects
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                
+                <a href="#philosophy" class="neon-button bg-pink-500/10 text-pink-300 border-pink-300">
+                    The Architectural Manifesto
+                    <i class="fas fa-gem ml-2"></i>
+                </a>
+            </div>
+            
+            <div class="mt-16 flex justify-center">
+                <div class="cyber-loader"></div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center">
+            <span class="text-xs text-cyan-300 mb-2 neon-glow">SCROLL TO DISCOVER</span>
+            <div class="w-px h-12 bg-gradient-to-b from-cyan-400 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="py-24 px-6 lg:px-12 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="cyber-card p-8 rounded-2xl">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-6 text-cyan-300" style="font-family: 'Orbitron', sans-serif;">
+                        The Architectural Manifesto
+                    </h2>
+                    <div class="h-1 w-20 bg-cyan-400 mb-8"></div>
+                    
+                    <p class="text-lg text-cyan-100 mb-6">
+                        Architecture is not merely about buildings; it's about crafting experiences that resonate with the human spirit. Our philosophy centers on creating spaces that tell stories, evoke emotions, and stand as testaments to innovation.
+                    </p>
+                    
+                    <p class="text-lg text-cyan-100 mb-8">
+                        Each project begins as a dialogue between form and function, material and light, tradition and innovation. The result is architecture that doesn't just exist in space but transforms it.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-full bg-cyan-500/10 text-cyan-300 text-sm font-medium border border-cyan-500/30">Strength in Design</span>
+                        <span class="px-4 py-2 rounded-full bg-pink-500/10 text-pink-300 text-sm font-medium border border-pink-500/30">Timeless Innovation</span>
+                        <span class="px-4 py-2 rounded-full bg-green-500/10 text-green-300 text-sm font-medium border border-green-500/30">Human-Centered Spaces</span>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="cyber-card rounded-2xl overflow-hidden h-96">
+                        <div class="hologram-effect w-full h-full flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <i class="fas fa-cube text-6xl text-cyan-400 mb-4"></i>
+                                <h3 class="text-2xl font-bold text-cyan-300 mb-2">Digital Architecture</h3>
+                                <p class="text-cyan-200">Where physical and digital realms converge to create immersive experiences</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating elements -->
+                    <div class="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-pink-500/10 border border-pink-500/30 floating"></div>
+                    <div class="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-cyan-500/10 border border-cyan-500/30 floating" style="animation-delay: 1.5s;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 lg:px-12 relative overflow-hidden parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+        <div class="absolute inset-0 bg-black/70"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 text-cyan-300" style="font-family: 'Orbitron', sans-serif;">
+                    Signature Projects
+                </h2>
+                <div class="h-1 w-20 bg-cyan-400 mx-auto mb-6"></div>
+                <p class="text-lg text-cyan-200 max-w-2xl mx-auto">
+                    A curated selection of architectural masterpieces that redefine spaces and challenge conventions.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="cyber-card group rounded-2xl overflow-hidden transition-all duration-500">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-cyan-900 to-purple-900 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-landmark text-6xl text-cyan-400/50"></i>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent text-white">
+                            <h3 class="text-xl font-bold text-cyan-300">Zayed National Museum</h3>
+                            <p class="text-cyan-200 text-sm mt-1">Abu Dhabi</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-cyan-100 mb-4">A monumental study of curves, light wells, and cultural narrative in architectural form.</p>
+                        <div class="flex justify-between items-center text-sm text-cyan-300">
+                            <span>Foster + Partners</span>
+                            <span>2025</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="cyber-card group rounded-2xl overflow-hidden transition-all duration-500">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-pink-900 to-cyan-900 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-university text-6xl text-pink-400/50"></i>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent text-white">
+                            <h3 class="text-xl font-bold text-pink-300">Uzbekistan Pavilion</h3>
+                            <p class="text-pink-200 text-sm mt-1">Expo 2025 Osaka</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-cyan-100 mb-4">Material experiments and modular geometry celebrating cultural heritage through contemporary design.</p>
+                        <div class="flex justify-between items-center text-sm text-pink-300">
+                            <span>Atelier Brückner</span>
+                            <span>2025</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="cyber-card group rounded-2xl overflow-hidden transition-all duration-500">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-green-900 to-cyan-900 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-train text-6xl text-green-400/50"></i>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent text-white">
+                            <h3 class="text-xl font-bold text-green-300">Stuttgart Station</h3>
+                            <p class="text-green-200 text-sm mt-1">Germany</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-cyan-100 mb-4">Revolutionizing connectivity with daylight optimization and sustainable green concourses.</p>
+                        <div class="flex justify-between items-center text-sm text-green-300">
+                            <span>Ingenhoven Associates</span>
+                            <span>2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="neon-button bg-purple-500/10 text-purple-300 border-purple-300">
+                    View All Projects
+                    <i class="fas fa-expand ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 px-6 lg:px-12 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 text-cyan-300" style="font-family: 'Orbitron', sans-serif;">
+                    The Design Process
+                </h2>
+                <div class="h-1 w-20 bg-cyan-400 mx-auto mb-6"></div>
+                <p class="text-lg text-cyan-200 max-w-2xl mx-auto">
+                    Our methodology transforms visionary concepts into architectural reality through a rigorous, iterative process.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="cyber-card text-center p-8 rounded-2xl border-cyan-500/30 hover:border-pink-500/50 transition-all duration-300">
+                    <div class="w-20 h-20 rounded-full bg-cyan-500/10 flex items-center justify-center mx-auto mb-6 cyber-border">
+                        <span class="text-2xl font-bold text-cyan-400">1</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-cyan-300">Concept</h3>
+                    <p class="text-cyan-200">Visionary ideation and contextual analysis to establish the foundational narrative.</p>
+                </div>
+                
+                <div class="cyber-card text-center p-8 rounded-2xl border-pink-500/30 hover:border-green-500/50 transition-all duration-300">
+                    <div class="w-20 h-20 rounded-full bg-pink-500/10 flex items-center justify-center mx-auto mb-6 cyber-border">
+                        <span class="text-2xl font-bold text-pink-400">2</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-pink-300">Development</h3>
+                    <p class="text-cyan-200">Material exploration, structural innovation, and iterative design refinement.</p>
+                </div>
+                
+                <div class="cyber-card text-center p-8 rounded-2xl border-green-500/30 hover:border-yellow-500/50 transition-all duration-300">
+                    <div class="w-20 h-20 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-6 cyber-border">
+                        <span class="text-2xl font-bold text-green-400">3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-green-300">Execution</h3>
+                    <p class="text-cyan-200">Precision implementation with attention to craft, detail, and material integrity.</p>
+                </div>
+                
+                <div class="cyber-card text-center p-8 rounded-2xl border-yellow-500/30 hover:border-cyan-500/50 transition-all duration-300">
+                    <div class="w-20 h-20 rounded-full bg-yellow-500/10 flex items-center justify-center mx-auto mb-6 cyber-border">
+                        <span class="text-2xl font-bold text-yellow-400">4</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-300">Legacy</h3>
+                    <p class="text-cyan-200">Creating timeless spaces that endure and inspire for generations to come.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 lg:px-12 relative overflow-hidden parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2065&q=80');">
+        <div class="absolute inset-0 bg-black/70"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="cyber-card p-8 rounded-2xl">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-6 text-cyan-300" style="font-family: 'Orbitron', sans-serif;">
+                        Begin the Dialogue
+                    </h2>
+                    <div class="h-1 w-20 bg-cyan-400 mb-8"></div>
+                    
+                    <p class="text-lg text-cyan-200 mb-8">
+                        Every great architectural journey begins with a conversation. Let's discuss how we can transform your vision into a timeless reality.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center cyber-border">
+                                <i class="fas fa-map-marker-alt text-cyan-400"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-cyan-300">Studio Location</p>
+                                <p class="text-cyan-200">Dubai Design District, UAE</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-pink-500/10 flex items-center justify-center cyber-border">
+                                <i class="fas fa-phone-alt text-pink-400"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-pink-300">Contact</p>
+                                <p class="text-cyan-200">+971 4 123 4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center cyber-border">
+                                <i class="fas fa-envelope text-green-400"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-green-300">Email</p>
+                                <p class="text-cyan-200">info@ssstudio.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cyber-card p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-6 text-cyan-300">Send us a message</h3>
+                    <form action="https://formspree.io/f/your-form-id" method="POST" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-2 text-cyan-300">Name</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg bg-cyan-900/30 border border-cyan-500/30 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 outline-none transition-colors text-white" placeholder="Your name" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-2 text-cyan-300">Email</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg bg-cyan-900/30 border border-cyan-500/30 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 outline-none transition-colors text-white" placeholder="Your email" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="project" class="block text-sm font-medium mb-2 text-cyan-300">Project Type</label>
+                            <select id="project" name="project" class="w-full px-4 py-3 rounded-lg bg-cyan-900/30 border border-cyan-500/30 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 outline-none transition-colors text-white">
+                                <option value="">Select project type</option>
+                                <option value="residential">Residential</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="cultural">Cultural</option>
+                                <option value="hospitality">Hospitality</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-2 text-cyan-300">Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 rounded-lg bg-cyan-900/30 border border-cyan-500/30 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 outline-none transition-colors text-white" placeholder="Tell us about your vision..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 rounded-lg bg-cyan-500/20 text-cyan-300 font-semibold border border-cyan-500 hover:bg-cyan-500/30 transition-colors neon-button">
+                            Begin Collaboration
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 lg:px-12 bg-black/80 border-t border-cyan-500/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center cyber-border">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-cyan-400">
+                            <path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-cyan-400">SS STUDIO</span>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-sm text-cyan-300">© 2025 SS Studio Salihah Shafii Designs. All rights reserved.</p>
+                    <p class="text-xs text-cyan-500 mt-2">Architectural Innovation Beyond Time</p>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-cyan-400 hover:text-pink-400 transition-colors text-xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-cyan-400 hover:text-pink-400 transition-colors text-xl">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-cyan-400 hover:text-pink-400 transition-colors text-xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-cyan-400 hover:text-pink-400 transition-colors text-xl">
+                        <i class="fab fa-behance"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize GSAP and ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Particle Network Animation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create particle network
+            const container = document.getElementById('particle-network');
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            container.appendChild(canvas);
+            
+            let width = container.clientWidth;
+            let height = container.clientHeight;
+            
+            canvas.width = width;
+            canvas.height = height;
+            
+            const particles = [];
+            const particleCount = 100;
+            
+            // Create particles
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    radius: Math.random() * 2 + 1,
+                    color: `rgba(${Math.floor(Math.random() * 100 + 155)}, ${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 100 + 155)}, ${Math.random() * 0.5 + 0.2})`
+                });
+            }
+            
+            // Animation loop
+            function animate() {
+                requestAnimationFrame(animate);
+                ctx.clearRect(0, 0, width, height);
+                
+                // Update and draw particles
+                particles.forEach(particle => {
+                    particle.x += particle.vx;
+                    particle.y += particle.vy;
+                    
+                    // Bounce off walls
+                    if (particle.x < 0 || particle.x > width) particle.vx *= -1;
+                    if (particle.y < 0 || particle.y > height) particle.vy *= -1;
+                    
+                    // Draw particle
+                    ctx.beginPath();
+                    ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = particle.color;
+                    ctx.fill();
+                });
+                
+                // Draw connections
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 100) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(0, 255, 255, ${0.2 * (1 - distance / 100)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+            
+            // Handle resize
+            window.addEventListener('resize', function() {
+                width = container.clientWidth;
+                height = container.clientHeight;
+                canvas.width = width;
+                canvas.height = height;
+            });
+            
+            animate();
+            
+            // GSAP Animations
+            gsap.from('.cyber-card', {
+                scrollTrigger: {
+                    trigger: '.cyber-card',
+                    start: 'top 80%',
+                    end: 'bottom 20%',
+                    toggleActions: 'play none none reverse'
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2
+            });
+            
+            // Typewriter effect
+            const typewriterElement = document.querySelector('.typewriter');
+            if (typewriterElement) {
+                const text = typewriterElement.textContent;
+                typewriterElement.textContent = '';
+                
+                let i = 0;
+                function typeWriter() {
+                    if (i < text.length) {
+                        typewriterElement.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 100);
+                    }
+                }
+                
+                setTimeout(typeWriter, 1000);
+            }
+            
+            // Glitch effect on hover
+            const glitchText = document.querySelector('.glitch-text');
+            if (glitchText) {
+                glitchText.addEventListener('mouseenter', function() {
+                    this.style.animation = 'glitch-anim 0.5s infinite';
+                });
+                
+                glitchText.addEventListener('mouseleave', function() {
+                    this.style.animation = '';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
